@@ -302,9 +302,9 @@ export const SYNTAX_FEATURES: readonly SyntaxFeature[] = [
     id: "ofk",
     name: "OFK diagrams (OpenFlowKit)",
     syntax:
-      '```ofk fenced block (optional view="Title" after ofk), or a link to a .ofk file; read flow_diagram_syntax before writing',
+      '```ofk fenced block (optional view="Title" after ofk), or image syntax `![label](path)` alone on its line for a .ofk file; read flow_diagram_syntax before writing',
     whenToUse:
-      'Architecture, C4 and cloud diagrams with icons (`aws/lambda`, `gcp/pubsub`, `tech/react`), groups or several views of one model; also flowchart, sequence, state, ERD, class, mindmap, gitgraph, chart and wireframe. Read the grammar with `flow_diagram_syntax` (kind `ofk`, optional `family`) before writing, and check the text with `flow_validate_diagram` (kind `ofk`) after. `ofk view="Title"` on the fence picks one view of a multi-view model. Keep a large or shared model in a `.ofk` file and link it alone on its line: `[Platform](arch/platform.ofk)`. Read an existing diagram with `flow_get_diagram`. Icon names: `flow_search_icons` (target `ofk`).',
+      'Architecture, C4 and cloud diagrams with icons (`aws/lambda`, `gcp/pubsub`, `tech/react`), groups or several views of one model; also flowchart, sequence, state, ERD, class, mindmap, gitgraph, chart and wireframe. Read the grammar with `flow_diagram_syntax` (kind `ofk`, optional `family`) before writing, and check the text with `flow_validate_diagram` (kind `ofk`) after. `ofk view="Title"` on the fence picks one view of a multi-view model. Keep a large or shared model in a `.ofk` file and link it alone on its line with image syntax: `![Platform](arch/platform.ofk)`. Read an existing diagram with `flow_get_diagram`. Icon names: `flow_search_icons` (target `ofk`).',
     example: [
       "```ofk",
       "%% ofk 1",
@@ -344,55 +344,56 @@ export const SYNTAX_FEATURES: readonly SyntaxFeature[] = [
     id: "drawing",
     name: "Drawing (Excalidraw)",
     syntax:
-      "```drawing fence containing Excalidraw JSON, or a link alone on its line to an .excalidraw file",
+      "```drawing fence containing Excalidraw JSON, or image syntax `![label](path)` alone on its line for an .excalidraw file",
     whenToUse:
       "The user draws it from the slash menu; prefer the file link for anything beyond a small sketch. If the user asks you to add elements, give them `fontFamily: 6` (Nunito) and `roughness: 0`. For a diagram you write yourself, use OFK.",
     example: "",
-    sample: "[Login flow](diagrams/login.excalidraw)",
+    sample: "![Login flow](diagrams/login.excalidraw)",
     ruleCodes: [],
     handWritable: false,
     githubFallback:
-      "a code block of Excalidraw JSON, or a plain link to the `.excalidraw` file, not the drawing",
+      "a code block of Excalidraw JSON, or an image-syntax link to the `.excalidraw` file, not the drawing",
   },
   {
     id: "bpmn",
     name: "BPMN diagram",
     syntax:
-      "```bpmn fence containing BPMN XML, or a link alone on its line to a .bpmn file",
+      "```bpmn fence containing BPMN XML, or image syntax `![label](path)` alone on its line for a .bpmn file",
     whenToUse:
       "Model it from the slash menu. A fenced body ends with a cached `<!-- flow-preview: ... -->` comment; leave it unchanged.",
     example: "",
-    sample: "[Order process](diagrams/order.bpmn)",
+    sample: "![Order process](diagrams/order.bpmn)",
     ruleCodes: [],
     handWritable: false,
     githubFallback:
-      "a code block of BPMN XML, or a plain link to the `.bpmn` file, not the diagram",
+      "a code block of BPMN XML, or an image-syntax link to the `.bpmn` file, not the diagram",
   },
   {
     id: "dmn",
     name: "DMN decision",
     syntax:
-      "```dmn fence containing DMN 1.3 XML, or a link alone on its line to a .dmn file",
+      "```dmn fence containing DMN 1.3 XML, or image syntax `![label](path)` alone on its line for a .dmn file",
     whenToUse:
       "Model it from the slash menu. A fenced body ends with a cached DRD `<!-- flow-preview: ... -->` comment; leave it as is.",
     example: "",
-    sample: "[Discount decision](diagrams/discount.dmn)",
+    sample: "![Discount decision](diagrams/discount.dmn)",
     ruleCodes: ["FM008"],
     handWritable: false,
     githubFallback:
-      "a code block of DMN XML, or a plain link to the `.dmn` file, not the diagram",
+      "a code block of DMN XML, or an image-syntax link to the `.dmn` file, not the diagram",
   },
   {
     id: "form",
     name: "Form",
     syntax:
-      "```form fence containing a form-js JSON schema, or a link to a .form file",
+      "```form fence containing a form-js JSON schema, or image syntax `![label](path)` alone on its line for a .form file",
     whenToUse: "Designed from the slash menu; the block renders live in Flow.",
     example: "",
-    sample: "[Intake](intake.form)",
+    sample: "![Intake](intake.form)",
     ruleCodes: ["FM008"],
     handWritable: false,
-    githubFallback: "a code block of form JSON, or a link to the `.form` file",
+    githubFallback:
+      "a code block of form JSON, or an image-syntax link to the `.form` file",
   },
 ];
 

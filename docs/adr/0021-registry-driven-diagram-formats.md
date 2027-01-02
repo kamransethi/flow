@@ -3,7 +3,7 @@ id: "0021"
 title: "Registry-driven diagram formats"
 status: active
 date: "2026-12-20"
-amendedBy: ["0024", "0028"]
+amendedBy: ["0024", "0028", "0043"]
 ---
 
 # ADR 0021 — Registry-driven diagram formats

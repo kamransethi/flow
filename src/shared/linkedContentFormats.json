@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "formats": [
+    {
+      "id": "spreadsheet",
+      "label": "Spreadsheet",
+      "extensions": [".xlsx", ".csv", ".tsv"],
+      "fileEditor": "flow.spreadsheet",
+      "editorDisplayName": "Flow Spreadsheet Editor"
+    },
+    {
+      "id": "pdf",
+      "label": "PDF",
+      "extensions": [".pdf"],
+      "fileEditor": "flow.pdf",
+      "editorDisplayName": "Flow PDF Viewer"
+    },
+    {
+      "id": "office",
+      "label": "Office",
+      "extensions": [".docx", ".pptx"],
+      "fileEditor": "flow.office",
+      "editorDisplayName": "Flow Office Viewer"
+    },
+    {
+      "id": "html",
+      "label": "HTML",
+      "extensions": [".html", ".htm"],
+      "fileEditor": "flow.htmlOutline",
+      "editorDisplayName": "Flow Outline"
+    }
+  ]
+}

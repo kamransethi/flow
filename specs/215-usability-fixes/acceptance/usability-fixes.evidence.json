@@ -2,7 +2,7 @@
   "version": 2,
   "checklist": "specs/215-usability-fixes/acceptance/usability-fixes.md",
   "spec": "specs/215-usability-fixes/spec.md",
-  "verifiedAt": "2027-01-02T03:54:21.960Z",
+  "verifiedAt": "2027-01-02T17:27:23.188Z",
   "items": {
     "wide-page-margins": {
       "check": "npx playwright test src/__tests__/playwright/usability-fixes.spec.ts",
@@ -52,7 +52,7 @@
       "change": "Only paragraph and heading textblocks receive the placeholder class, so cards never show “Type / for blocks”",
       "surface": "src/webview/core/editorExtensions.ts`, `src/webview/extensions/contentRenderers/dmnRenderer.ts",
       "surfaceHashes": {
-        "src/webview/core/editorExtensions.ts": "eac197d87e9c7fb479a5278cd24d23e7d7b3b1bc1525841a7b8e8aedc65ffbeb",
+        "src/webview/core/editorExtensions.ts": "45707d0c2e131ee81e5f7d6759d6ac6d77bd6fcf279f8c0190b90f0e1107c24f",
         "src/webview/extensions/contentRenderers/dmnRenderer.ts": "50625058387d5b952a111ca0e89de05ef6b8d1ceac1232db17bbe30bb4905f4d"
       },
       "required": [

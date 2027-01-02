@@ -84,7 +84,7 @@ The index below and `docs/adr/adr-catalog.tsv` (one TSV row per ADR, queryable w
 | [0018](0018-bundled-agent-skills.md) | Bundled agent skills are folders under skills/, copied to dist/skills/ | active | 2026-11-07 |
 | [0019](0019-harness-lifecycle-and-acceptance.md) | Agent harness, feature lifecycle, waves and acceptance | active, amended by [0022](0022-validation-levels-and-cross-platform-e2e.md), [0025](0025-spec-kit-lifecycle-and-agent-evals.md), [0027](0027-superpowers-skills-on-harness.md), [0029](0029-one-home-per-record.md), [0033](0033-release-push-and-marketplaces.md), [0034](0034-harness-state-fragments.md), [0035](0035-assess-first-spec-writing.md) | 2026-11-14 |
 | [0020](0020-diagrams-and-side-bundles.md) | Diagrams and side bundles | active | 2026-11-14 |
-| [0021](0021-registry-driven-diagram-formats.md) | Registry-driven diagram formats | active, amended by [0024](0024-transparent-long-running-operations.md), [0028](0028-manual-cli-diagram-install.md) | 2026-12-20 |
+| [0021](0021-registry-driven-diagram-formats.md) | Registry-driven diagram formats | active, amended by [0024](0024-transparent-long-running-operations.md), [0028](0028-manual-cli-diagram-install.md), [0043](0043-linked-content-format-registry.md) | 2026-12-20 |
 | [0022](0022-validation-levels-and-cross-platform-e2e.md) | Tiered validation levels and cross-platform E2E | active, amends [0019](0019-harness-lifecycle-and-acceptance.md), amended by [0030](0030-documentation-validation-tier.md) | 2026-12-20 |
 | [0023](0023-headless-vault-engine-and-cli.md) | Headless vault engine shared by the editor and CLI | active, amends [0003](0003-knowledge-graph-and-search.md), [0016](0016-host-agent-mcp-and-ai.md), amended by [0037](0037-cli-path-and-mcp.md) | 2026-12-20 |
 | [0024](0024-transparent-long-running-operations.md) | Transparent long-running operations | active, amends [0021](0021-registry-driven-diagram-formats.md), amended by [0028](0028-manual-cli-diagram-install.md) | 2026-12-20 |
@@ -106,4 +106,5 @@ The index below and `docs/adr/adr-catalog.tsv` (one TSV row per ADR, queryable w
 | [0040](0040-lazy-loading-and-retained-state.md) | Lazy loading, retained webview state and the eager-JS budget | active | 2026-12-28 |
 | [0041](0041-canvas2d-d3-force-graph-engine.md) | Canvas2D d3-force knowledge-graph engine and lazy 2D bundle | active | 2026-12-28 |
 | [0042](0042-toolbar-overflow.md) | One measured overflow contract for every toolbar and panel header | active | 2026-12-29 |
+| [0043](0043-linked-content-format-registry.md) | Linked-content format registry | active, amends [0021](0021-registry-driven-diagram-formats.md) | 2027-01-02 |
 <!-- END GENERATED: adr-index -->

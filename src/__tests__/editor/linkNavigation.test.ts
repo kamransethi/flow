@@ -24,6 +24,12 @@ describe("openFileLinkTarget Flow file editors (spec 275)", () => {
     ["diagram.bpmn", "flow.bpmn"],
     ["sketch.excalidraw", "flow.drawing"],
     ["sheet.xlsx", "flow.spreadsheet"],
+    ["data.csv", "flow.spreadsheet"],
+    ["data.tsv", "flow.spreadsheet"],
+    ["brief.docx", "flow.office"],
+    ["deck.pptx", "flow.office"],
+    ["page.html", "flow.htmlOutline"],
+    ["page.htm", "flow.htmlOutline"],
     ["plan.ofk", "flow.diagram"],
     ["chart.mmd", "flow.diagram"],
     ["board.openflow.json", "flow.openflowCanvas"],
@@ -42,6 +48,22 @@ describe("openFileLinkTarget Flow file editors (spec 275)", () => {
       { viewColumn: vscode.ViewColumn.Active, preview: false },
     );
     expect(vscode.window.showTextDocument).not.toHaveBeenCalled();
+  });
+
+  it("routes .pdf links through the PDF tab opener", async () => {
+    fs.writeFileSync(path.join(dir, "report.pdf"), "%PDF-1.4");
+    const doc = {
+      uri: vscode.Uri.file(notePath),
+      getText: () => "# Note",
+      fileName: notePath,
+    };
+    await openFileLinkTarget("./report.pdf", doc);
+    expect(vscode.commands.executeCommand).toHaveBeenCalledWith(
+      "vscode.openWith",
+      expect.objectContaining({ fsPath: path.join(dir, "report.pdf") }),
+      "flow.pdf",
+      { viewColumn: vscode.ViewColumn.Beside },
+    );
   });
 
   it("opens .drawio.svg through the external app handler, not the image viewer", async () => {

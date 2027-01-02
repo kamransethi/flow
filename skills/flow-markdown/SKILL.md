@@ -145,7 +145,7 @@ graph TD
 
 ### OFK diagrams (OpenFlowKit)
 
-Architecture, C4 and cloud diagrams with icons (`aws/lambda`, `gcp/pubsub`, `tech/react`), groups or several views of one model; also flowchart, sequence, state, ERD, class, mindmap, gitgraph, chart and wireframe. Read the grammar with `flow_diagram_syntax` (kind `ofk`, optional `family`) before writing, and check the text with `flow_validate_diagram` (kind `ofk`) after. `ofk view="Title"` on the fence picks one view of a multi-view model. Keep a large or shared model in a `.ofk` file and link it alone on its line: `[Platform](arch/platform.ofk)`. Read an existing diagram with `flow_get_diagram`. Icon names: `flow_search_icons` (target `ofk`).
+Architecture, C4 and cloud diagrams with icons (`aws/lambda`, `gcp/pubsub`, `tech/react`), groups or several views of one model; also flowchart, sequence, state, ERD, class, mindmap, gitgraph, chart and wireframe. Read the grammar with `flow_diagram_syntax` (kind `ofk`, optional `family`) before writing, and check the text with `flow_validate_diagram` (kind `ofk`) after. `ofk view="Title"` on the fence picks one view of a multi-view model. Keep a large or shared model in a `.ofk` file and link it alone on its line with image syntax: `![Platform](arch/platform.ofk)`. Read an existing diagram with `flow_get_diagram`. Icon names: `flow_search_icons` (target `ofk`).
 
 ````markdown
 ```ofk
@@ -180,42 +180,42 @@ name: Budget
 
 ### Drawing (Excalidraw)
 
-Syntax: ```` ```drawing fence containing Excalidraw JSON, or a link alone on its line to an .excalidraw file ````
+Syntax: ```` ```drawing fence containing Excalidraw JSON, or image syntax `![label](path)` alone on its line for an .excalidraw file ````
 
 The user draws it from the slash menu; prefer the file link for anything beyond a small sketch. If the user asks you to add elements, give them `fontFamily: 6` (Nunito) and `roughness: 0`. For a diagram you write yourself, use OFK.
 
 ```markdown
-[Login flow](diagrams/login.excalidraw)
+![Login flow](diagrams/login.excalidraw)
 ```
 
 ### BPMN diagram
 
-Syntax: ```` ```bpmn fence containing BPMN XML, or a link alone on its line to a .bpmn file ````
+Syntax: ```` ```bpmn fence containing BPMN XML, or image syntax `![label](path)` alone on its line for a .bpmn file ````
 
 Model it from the slash menu. A fenced body ends with a cached `<!-- flow-preview: ... -->` comment; leave it unchanged.
 
 ```markdown
-[Order process](diagrams/order.bpmn)
+![Order process](diagrams/order.bpmn)
 ```
 
 ### DMN decision
 
-Syntax: ```` ```dmn fence containing DMN 1.3 XML, or a link alone on its line to a .dmn file ````
+Syntax: ```` ```dmn fence containing DMN 1.3 XML, or image syntax `![label](path)` alone on its line for a .dmn file ````
 
 Model it from the slash menu. A fenced body ends with a cached DRD `<!-- flow-preview: ... -->` comment; leave it as is.
 
 ```markdown
-[Discount decision](diagrams/discount.dmn)
+![Discount decision](diagrams/discount.dmn)
 ```
 
 ### Form
 
-Syntax: ```` ```form fence containing a form-js JSON schema, or a link to a .form file ````
+Syntax: ```` ```form fence containing a form-js JSON schema, or image syntax `![label](path)` alone on its line for a .form file ````
 
 Designed from the slash menu; the block renders live in Flow.
 
 ```markdown
-[Intake](intake.form)
+![Intake](intake.form)
 ```
 
 ## More supported syntax

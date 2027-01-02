@@ -7,7 +7,7 @@
 import * as path from "path";
 import { parseWikilinkInner } from "../../shared/wikilinkSyntax";
 import { diagramFormatForFilePath } from "../../shared/diagramFormats";
-import { DIAGRAM_FILE_EDITOR_VIEW_TYPES } from "../../shared/diagramRegistry.generated";
+import { LINKED_CONTENT_FILE_EDITOR_VIEW_TYPES } from "../../shared/linkedContentRegistry.generated";
 
 /** Extensions for non-note files that appear as attachment nodes in the graph (Foam-aligned). */
 export const GRAPH_ATTACHMENT_EXTENSIONS = [
@@ -121,26 +121,18 @@ export function isGraphLinkableResourcePath(filePath: string): boolean {
 
 /**
  * The custom editor that opens each file type from the graph (spec 125, P-08).
- * Diagram entries come from the generated registry; the rest match
- * `contributes.customEditors` in package.json. Extensions not listed open in
- * VS Code's default editor.
+ * Notes use the Markdown editor; every linked-content entry (diagrams and
+ * non-diagram formats) comes from the generated registry. Extensions not
+ * listed open in VS Code's default editor.
  */
-const NON_DIAGRAM_EDITOR_VIEW_TYPES: Readonly<Record<string, string>> = {
+const NOTE_EDITOR_VIEW_TYPES: Readonly<Record<string, string>> = {
   ".md": "flow.editor",
   ".markdown": "flow.editor",
-  ".pdf": "flow.pdf",
-  ".docx": "flow.office",
-  ".pptx": "flow.office",
-  ".xlsx": "flow.spreadsheet",
-  ".csv": "flow.spreadsheet",
-  ".tsv": "flow.spreadsheet",
-  ".html": "flow.htmlOutline",
-  ".htm": "flow.htmlOutline",
 };
 
 export const GRAPH_EDITOR_VIEW_TYPES: Readonly<Record<string, string>> = {
-  ...NON_DIAGRAM_EDITOR_VIEW_TYPES,
-  ...DIAGRAM_FILE_EDITOR_VIEW_TYPES,
+  ...NOTE_EDITOR_VIEW_TYPES,
+  ...LINKED_CONTENT_FILE_EDITOR_VIEW_TYPES,
 };
 
 /** The custom editor view type for a graph node's file, or null for the default editor. */

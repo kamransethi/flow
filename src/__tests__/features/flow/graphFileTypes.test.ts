@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
+import { LINKED_CONTENT_FILE_EDITOR_VIEW_TYPES } from "../../../shared/linkedContentRegistry.generated";
 import {
   graphEditorViewTypeFor,
   normalizeWikiLinkTarget,
@@ -52,6 +53,7 @@ describe("graphEditorViewTypeFor (open graph nodes by file type, P-08)", () => {
     ["/ws/forms/intake.form", "flow.form"],
     ["/ws/data/codes.xlsx", "flow.spreadsheet"],
     ["/ws/data/codes.csv", "flow.spreadsheet"],
+    ["/ws/data/codes.tsv", "flow.spreadsheet"],
     ["/ws/art/sketch.excalidraw", "flow.drawing"],
     ["/ws/diagrams/arch.ofk", "flow.diagram"],
     ["/ws/diagrams/flow.mmd", "flow.diagram"],
@@ -59,6 +61,7 @@ describe("graphEditorViewTypeFor (open graph nodes by file type, P-08)", () => {
     ["/ws/diagrams/flow.dot", "flow.diagram"],
     ["/ws/diagrams/flow.gv", "flow.diagram"],
     ["/ws/pages/report.html", "flow.htmlOutline"],
+    ["/ws/pages/report.htm", "flow.htmlOutline"],
     ["/ws/canvas/board.openflow.json", "flow.openflowCanvas"],
   ])("%s opens with %s", (file, viewType) => {
     expect(graphEditorViewTypeFor(file)).toBe(viewType);
@@ -70,4 +73,12 @@ describe("graphEditorViewTypeFor (open graph nodes by file type, P-08)", () => {
       expect(graphEditorViewTypeFor(file)).toBeNull();
     },
   );
+
+  it("routes every generated linked-content extension to its generated editor", () => {
+    for (const [ext, viewType] of Object.entries(
+      LINKED_CONTENT_FILE_EDITOR_VIEW_TYPES,
+    )) {
+      expect(graphEditorViewTypeFor(`/ws/file${ext}`)).toBe(viewType);
+    }
+  });
 });

@@ -32,16 +32,7 @@ import { underlineMarkdownTokenizer } from "../extensions/underlineLegacySyntax"
 import { listItemWithHeading } from "../extensions/listItemWithHeading";
 import { marked as markedInstance, Marked } from "marked";
 // Register all content renderers (side-effect imports)
-import "../extensions/contentRenderers/bpmnRenderer";
-import "../extensions/contentRenderers/dmnRenderer";
-import "../extensions/contentRenderers/formRenderer";
-import "../extensions/contentRenderers/ofkRenderer";
-import "../extensions/contentRenderers/spreadsheetRenderer";
-import "../extensions/contentRenderers/excalidrawRenderer";
-import "../extensions/contentRenderers/mermaidRenderer";
-import "../extensions/contentRenderers/cliDiagramRenderer";
-import "../extensions/contentRenderers/drawioRenderer";
-import "../extensions/contentRenderers/documentRenderer";
+import "../extensions/contentRenderers/registerAll";
 import {
   normalizeBlankLineGreedyTokens,
   type MarkedToken,

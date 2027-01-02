@@ -114,6 +114,23 @@ describe("flow-markdown skill as a repository receives it", () => {
     }
   });
 
+  it("teaches image-syntax standalone links for file-backed diagram formats (spec 283)", () => {
+    expect(skill).toContain("![Platform](arch/platform.ofk)");
+    for (const sample of [
+      "![Login flow](diagrams/login.excalidraw)",
+      "![Order process](diagrams/order.bpmn)",
+      "![Discount decision](diagrams/discount.dmn)",
+      "![Intake](intake.form)",
+    ]) {
+      expect(skill).toContain(sample);
+    }
+    const staleFileLinks =
+      skill.match(
+        /(?<!!)\[[^\]]*\]\([^)]*\.(?:ofk|excalidraw|bpmn|dmn|form)\)/g,
+      ) ?? [];
+    expect(staleFileLinks).toEqual([]);
+  });
+
   it("lists supported extras, unsupported syntax and save normalisations", () => {
     for (const n of [...SUPPORTED_NOTES, ...UNSUPPORTED_NOTES]) {
       expect(skill).toContain(`- ${n.name}:`);

@@ -19,7 +19,7 @@ id	title	status	date	path	amends	amendedBy	related
 0018	Bundled agent skills are folders under skills/, copied to dist/skills/	active	2026-11-07	docs/adr/0018-bundled-agent-skills.md			
 0019	Agent harness, feature lifecycle, waves and acceptance	active	2026-11-14	docs/adr/0019-harness-lifecycle-and-acceptance.md		0022,0025,0027,0029,0033,0034,0035	
 0020	Diagrams and side bundles	active	2026-11-14	docs/adr/0020-diagrams-and-side-bundles.md			
-0021	Registry-driven diagram formats	active	2026-12-20	docs/adr/0021-registry-driven-diagram-formats.md		0024,0028	
+0021	Registry-driven diagram formats	active	2026-12-20	docs/adr/0021-registry-driven-diagram-formats.md		0024,0028,0043	
 0022	Tiered validation levels and cross-platform E2E	active	2026-12-20	docs/adr/0022-validation-levels-and-cross-platform-e2e.md	0019	0030	
 0023	Headless vault engine shared by the editor and CLI	active	2026-12-20	docs/adr/0023-headless-vault-engine-and-cli.md	0003,0016	0037	
 0024	Transparent long-running operations	active	2026-12-20	docs/adr/0024-transparent-long-running-operations.md	0021	0028	0010
@@ -41,3 +41,4 @@ id	title	status	date	path	amends	amendedBy	related
 0040	Lazy loading, retained webview state and the eager-JS budget	active	2026-12-28	docs/adr/0040-lazy-loading-and-retained-state.md			
 0041	Canvas2D d3-force knowledge-graph engine and lazy 2D bundle	active	2026-12-28	docs/adr/0041-canvas2d-d3-force-graph-engine.md			
 0042	One measured overflow contract for every toolbar and panel header	active	2026-12-29	docs/adr/0042-toolbar-overflow.md			0004,0006,0013,0014
+0043	Linked-content format registry	active	2027-01-02	docs/adr/0043-linked-content-format-registry.md	0021		

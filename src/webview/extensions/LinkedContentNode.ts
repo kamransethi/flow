@@ -1086,7 +1086,8 @@ export const LinkedContentTableNode = Node.create({
   },
 
   renderMarkdown: (node: any) => {
-    const { filePath, name } = node.attrs as {
+    const { format, filePath, name } = node.attrs as {
+      format: string;
       filePath: string | null;
       name: string | null;
     };
@@ -1095,14 +1096,13 @@ export const LinkedContentTableNode = Node.create({
       name: name ?? "",
     };
     const yamlText = yaml.dump(body, { lineWidth: -1 }).trimEnd();
-    return `\`\`\`spreadsheet\n${yamlText}\n\`\`\``;
+    return `\`\`\`${format}\n${yamlText}\n\`\`\``;
   },
 
   // No markdownTokenName/parseMarkdown here — parsing a ```spreadsheet
   // fence into this node happens in LinkedContentNode's parseMarkdown
   // (both node types share the "code" token type, and @tiptap/markdown
   // only dispatches a token to one handler; see the comment there).
-
   addNodeView: addSharedNodeView,
 
   addInputRules() {

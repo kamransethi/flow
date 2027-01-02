@@ -114,9 +114,11 @@ export interface ContentRenderer {
   previewOnly?: boolean;
   /**
    * How the linked file's external-link markdown is serialized. "text"
-   * (default) uses the `[name](path)` link form. "table" uses a YAML
-   * fence (`path`/`name`) instead — currently only spreadsheet. Both
-   * render the same static, read-only preview via renderPreview().
+   * (default) uses the standalone image-syntax form `![name](path)` that
+   * the parser accepts; a plain `[name](path)` stays a Markdown link.
+   * "table" uses a YAML fence (`path`/`name`) instead — currently only
+   * spreadsheet. Both render the same static, read-only preview via
+   * renderPreview().
    */
   contentType?: "text" | "table";
   /**

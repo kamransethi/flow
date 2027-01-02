@@ -90,6 +90,49 @@ describe("syntaxRegistry", () => {
     ]);
   });
 
+  describe("standalone image-syntax file links (spec 283)", () => {
+    const cases: Array<[string, string]> = [
+      ["ofk", ".ofk"],
+      ["drawing", ".excalidraw"],
+      ["bpmn", ".bpmn"],
+      ["dmn", ".dmn"],
+      ["form", ".form"],
+    ];
+
+    it("guides and samples standalone file links with image syntax", () => {
+      for (const [id, ext] of cases) {
+        const feature = SYNTAX_FEATURES.find((f) => f.id === id);
+        expect(feature?.syntax).toContain("![label](path)");
+        const text = [
+          feature?.syntax,
+          feature?.whenToUse,
+          feature?.sample,
+          feature?.githubFallback,
+        ].join("\n");
+        const escapedExt = ext.replace(".", "\\.");
+        const staleFileLink = new RegExp(
+          `(?<!!)\\[[^\\]]*\\]\\([^)]*${escapedExt}\\)`,
+        );
+        expect(text).not.toMatch(staleFileLink);
+      }
+    });
+
+    it("keeps the OFK guidance and every Flow-only sample on image syntax", () => {
+      const ofk = SYNTAX_FEATURES.find((f) => f.id === "ofk");
+      expect(ofk?.whenToUse).toContain("![Platform](arch/platform.ofk)");
+      for (const id of ["drawing", "bpmn", "dmn", "form"]) {
+        const feature = SYNTAX_FEATURES.find((f) => f.id === id);
+        expect(feature?.sample).toMatch(/^!\[[^\]]*\]\([^)]+\)$/);
+        expect(feature?.githubFallback).toContain("image-syntax link");
+      }
+    });
+
+    it("keeps external URL guidance unaffected", () => {
+      const wikilinks = SYNTAX_FEATURES.find((f) => f.id === "wikilinks");
+      expect(wikilinks?.whenToUse).toContain("[text](url)");
+    });
+  });
+
   describe("GitHub fallback", () => {
     const fallbackOf = (id: string) =>
       SYNTAX_FEATURES.find((f) => f.id === id)?.githubFallback;
