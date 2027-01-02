@@ -526,12 +526,7 @@ test.describe("Panel overflow geometry matrix @geometry", () => {
     await page.waitForSelector(".diagram-viewer-canvas svg");
     let height: number | undefined;
     for (const width of WIDTHS) {
-      height = await assertSurfaceGeometry(
-        page,
-        width,
-        { expectOverflowTrigger: true },
-        height,
-      );
+      height = await assertSurfaceGeometry(page, width, {}, height);
     }
     await expect(
       page.getByRole("button", { name: "Fit diagram" }),

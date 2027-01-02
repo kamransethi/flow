@@ -164,7 +164,7 @@ export function createPreviewViewport(): PreviewViewportHandle {
       ?.replaceChildren(formatScale(scale));
     readout.setAttribute(
       "aria-label",
-      `Reset zoom to 100%, current ${formatScale(scale)}`,
+      `Zoom presets, current ${formatScale(scale)}`,
     );
     updateMinimap();
   };
