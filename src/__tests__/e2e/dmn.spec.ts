@@ -44,7 +44,7 @@ test.describe("DMN custom editor", () => {
       await expect(cell).toContainText("< 100", { timeout: 15_000 });
       await cell.locator('[role="textbox"]').first().click();
       await session.window.keyboard.press("ControlOrMeta+A");
-      await session.window.keyboard.type("< 50");
+      await session.window.keyboard.insertText("< 50");
       await session.window.keyboard.press("Tab");
 
       await expect

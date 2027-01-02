@@ -111,14 +111,7 @@ test.describe("Spreadsheet", () => {
           return answer(options).response;
         }) as typeof dialog.showMessageBoxSync;
       });
-      await session.window
-        .locator(".tabs-container .tab.active", { hasText: "sheet.xlsx" })
-        .first()
-        .click({ button: "right" });
-      await session.window
-        .locator(".monaco-menu .action-label", { hasText: /^Close$/ })
-        .first()
-        .click();
+      await session.window.keyboard.press("ControlOrMeta+w");
       await expect
         .poll(
           () =>
