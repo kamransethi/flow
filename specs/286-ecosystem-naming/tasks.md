@@ -10,4 +10,4 @@
 
 ## Phase 2: Verification
 
-- [ ] T004 Record spec-review and implementation review artifacts, run `npm run gate`, commit and finish (FR-003, AC-003)
+- [x] T004 Record spec-review and implementation review artifacts, run `npm run gate`, commit and finish (FR-003, AC-003)

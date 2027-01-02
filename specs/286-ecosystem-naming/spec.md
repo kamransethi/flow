@@ -3,7 +3,7 @@
 **Spec**: `286-ecosystem-naming`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
-**Status**: In progress
+**Status**: Implemented (2027-01-02)
 **Workflow**: spec-kit
 **Surfaces**: none (internal, naming and documentation only; no product UI)
 **Default state**: Unchanged — Flow Harness, Flow Intel and Flow Control run as before; this only renames their display names in docs, strings and tests.
