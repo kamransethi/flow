@@ -1,7 +1,7 @@
 # Review: release-readiness-split
 
-- **Base**: 395ddb79933bc0b074f0327c9f959dc5bb4cb7b0
-- **Head**: 2a1b747a
+- **Base**: 58c7176b583f159a8ed179cc16e290a5253068e3
+- **Head**: 825069b7
 - **Reviewer**: flow-reviewer
 - **Model**: openrouter/~z-ai/glm-flash-latest
 - **Verdict**: pass
