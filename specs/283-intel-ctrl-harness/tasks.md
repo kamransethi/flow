@@ -14,4 +14,4 @@
 ## Phase 3: Tests and verification
 
 - [x] T004 Add `harness/tests/laneBrief.test.ts`; extend `sessionStart.test.ts` and `factorySkills.test.ts` for fresh/stale/unknown/unreachable and docs assertions (FR-005, AC-001, AC-002, AC-003, AC-004)
-- [ ] T005 Run `npm run test:harness`, `npm run lint:docs`, `npm run lint:specs`, `npm run check:review-model`; dispatch `flow-reviewer` and record `specs/283-intel-ctrl-harness/review.md` <!-- lint-docs-ignore -->; run `npm run gate` and `npm run feature:finish` (FR-005, AC-005)
+- [x] T005 Run `npm run test:harness`, `npm run lint:docs`, `npm run lint:specs`, `npm run check:review-model`; dispatch `flow-reviewer` and record `specs/283-intel-ctrl-harness/review.md` <!-- lint-docs-ignore -->; run `npm run gate` and `npm run feature:finish` (FR-005, AC-005)

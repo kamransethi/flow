@@ -5,8 +5,8 @@
 - [x] Tasks cover every FR (and AC) and are checked before Status: Implemented.
 - [x] Mockups, research notes and evaluation reports are tracked under this spec folder.
 - [x] Spec review recorded in `spec-review.md` (advisory; `flow-spec-reviewer` dispatched before implementation).
-- [ ] Linked checks/tests pass and `npm run gate` is green.
+- [x] Linked checks/tests pass and `npm run gate` is green.
 - [x] FlowIntel freshness is advisory only and never blocks `session:start`, `gate` or `feature:finish`.
 - [x] `lane:brief` exits 0 with preamble + brief when FlowIntel is unreachable.
 - [x] Rule, lane contract and section index resolve under `npm run lint:docs`.
-- [ ] The change itself has a valid `review.md` and a green gate on the committed HEAD.
+- [x] The change itself has a valid `review.md` and a green gate on the committed HEAD.

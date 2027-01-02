@@ -3,7 +3,7 @@
 **Spec**: `283-intel-ctrl-harness`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
-**Status**: In progress
+**Status**: Implemented (2027-01-02)
 **Workflow**: spec-kit
 **Surfaces**: none (internal, harness guidance, helper script and docs only; no product UI)
 **Default state**: Advisory only, on by default with no feature flag: `npm run session:start` prints a FlowIntel freshness line and `npm run lane:brief` emits the protocol preamble; neither blocks the gate or finish.
