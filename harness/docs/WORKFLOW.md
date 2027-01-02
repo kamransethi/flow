@@ -24,13 +24,13 @@
 
 ## Prerequisites and setup
 
-| Requirement | Version    | Notes                                                                 |
-| ----------- | ---------- | --------------------------------------------------------------------- |
-| Node.js     | 20+ LTS    | Required for build tooling                                            |
-| npm         | 10+        | Bundled with Node 20                                                  |
-| VS Code     | 1.95.0+    | Extension host for development                                        |
-| Git         | any recent | —                                                                     |
-| Python      | 3.11+      | Runs `.specify/scripts/python` for GitHub Spec Kit                    |
+| Requirement | Version    | Notes                          |
+| ----------- | ---------- | ------------------------------ |
+| Node.js     | 20+ LTS    | Required for build tooling     |
+| npm         | 10+        | Bundled with Node 20           |
+| VS Code     | 1.95.0+    | Extension host for development |
+| Git         | any recent | —                              |
+| Python      | 3.11+      | Runs `.specify/scripts/python` for GitHub Spec Kit |
 | uv          | any recent | Runs `uvx --from specify-cli==1.5.1 specify` without a global install |
 
 ```bash
@@ -67,33 +67,33 @@ logging via `flow.developerMode: true`.
 The cheat-sheet. Gates and which one to run when: [TESTING.md](TESTING.md)
 § Verification gates.
 
-| Command                                             | Use for                                                                                                                                                                                                                                                                                                                                                                              |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Command                                             | Use for                                                                                                                                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `npm run gate`                                      | Stamped clean HEAD returns without the queue; otherwise waits in the repo-wide FIFO lifecycle queue, rechecks the stamp inside and runs required levels from `harness/config/validation.json`: `build:debug`, `lint:all`, Jest, Playwright `@smoke`, E2E `@smoke`, plus `test:visual` for `src/webview/` or `src/shared/` changes, stamping HEAD with per-level results and platform |
-| `npm run precommit`                                 | `lint:all` + all Jest (the lint/Jest part of the gate)                                                                                                                                                                                                                                                                                                                               |
-| `npm run precommit:fast`                            | `lint:all` only, no Jest (iterating on lint/arch/CSS)                                                                                                                                                                                                                                                                                                                                |
-| `npm test -- path/to/file.test.ts`                  | One Jest file                                                                                                                                                                                                                                                                                                                                                                        |
-| `npm run build:debug`                               | Must compile; also what F5 loads                                                                                                                                                                                                                                                                                                                                                     |
-| `npm run test:playwright` / `test:playwright:smoke` | Browser harness (full / `@smoke`)                                                                                                                                                                                                                                                                                                                                                    |
-| `npm run test:visual`                               | Layout / CSS screenshot diffs against this platform's baselines                                                                                                                                                                                                                                                                                                                      |
-| `npm run test:e2e -- <spec>`                        | Menus, shortcuts, clipboard, activation, save (Windows and macOS; `FLOW_VSCODE_PATH` overrides VS Code discovery)                                                                                                                                                                                                                                                                    |
-| `npm run test:e2e:smoke`                            | Mandatory `@smoke` E2E subset run by the gate                                                                                                                                                                                                                                                                                                                                        |
-| `npm run gate:release`                              | Release gate: `lint:all`, `build:debug`, Jest, full Playwright, full E2E                                                                                                                                                                                                                                                                                                             |
-| `npm run spec:new -- <name>`                        | Scaffold `specs/<NNN>-<name>/` with `spec.md` (FR/AC), `plan.md`, `tasks.md` and `checklist.md`; durability starts here, not in `tmp/`                                                                                                                                                                                                                                               |
-| `npm run mockup:new -- <name> --html <path>`        | Extract mockup frames, copy the mockup HTML into `specs/<NNN>-<name>/`, and create the spec, frame manifest and itemised acceptance checklist before UI work                                                                                                                                                                                                                         |
-| `npm run eval:agent -- list\|check\|grade\|run`     | Agent eval suite (`harness/evals/`): list tasks, validate tasks, grade a tree, or run isolated trials and write results/transcripts under `specs/187-agent-evals/runs/`                                                                                                                                                                                                              |
-| `npm run acceptance:verify -- <file>`               | Run complete-row checks; write screenshot, required-item and production-surface hashes to the evidence file                                                                                                                                                                                                                                                                          |
-| `npm run lint:acceptance`                           | Gate check for spec/manifest coverage, required items, stale surfaces/screenshots and evidence (part of `lint:all`)                                                                                                                                                                                                                                                                  |
-| `npm run generate:settings-schema`                  | After editing `config/settingsRegistry.ts`                                                                                                                                                                                                                                                                                                                                           |
-| `npm run generate:command-palette`                  | After adding or changing a `palette` entry in `shared/editorCommandMeta.ts` (`lint:arch` checks it)                                                                                                                                                                                                                                                                                  |
-| `npm run generate:skills`                           | After changing `syntaxRegistry.ts` or a skill under `skills/`; rewrites generated blocks and `.opencode/skills/` copies (`skillSections.test.ts` checks it)                                                                                                                                                                                                                          |
-| `npm run generate:design-tokens`                    | After changing a token file; rewrites `harness/docs/DESIGN-TOKENS.md` (`lint:design-tokens-doc` checks it)                                                                                                                                                                                                                                                                           |
-| `npm run wave:next`                                 | Starts the next pending refactor wave in a fresh OpenCode session; `-- --dry-run` previews, `-- --only <id>` guards, `-- --max-waves <n>` caps                                                                                                                                                                                                                                       |
-| `npm run wave:finish -- <wave-id>`                  | Finishes a wave through `finish-feature` and advances the chain on success                                                                                                                                                                                                                                                                                                           |
-| `npm run lint:arch` / `lint:css` / `lint:dead-code` | Structural / design-token / knip rules                                                                                                                                                                                                                                                                                                                                               |
-| `npm run lint:docs` / `lint:specs` / `lint:evals`   | Inline agent-doc pointers and scripts resolve / spec workflow, status and traceability are valid / agent eval tasks are valid                                                                                                                                                                                                                                                        |
-| `codegraph status`                                  | Is the local CodeGraph index present and fresh (`codegraph sync` refreshes it; optional — skip and use `rg` when absent)                                                                                                                                                                                                                                                             |
-| `npm ci --ignore-scripts`                           | Fresh git worktree bootstrap (TESTING.md worktree gotcha)                                                                                                                                                                                                                                                                                                                            |
+| `npm run precommit`                                 | `lint:all` + all Jest (the lint/Jest part of the gate)                                                                                                                                                                                     |
+| `npm run precommit:fast`                            | `lint:all` only, no Jest (iterating on lint/arch/CSS)                                                                                                                                                                                      |
+| `npm test -- path/to/file.test.ts`                  | One Jest file                                                                                                                                                                                                                              |
+| `npm run build:debug`                               | Must compile; also what F5 loads                                                                                                                                                                                                           |
+| `npm run test:playwright` / `test:playwright:smoke` | Browser harness (full / `@smoke`)                                                                                                                                                                                                          |
+| `npm run test:visual`                               | Layout / CSS screenshot diffs against this platform's baselines                                                                                                                                                                            |
+| `npm run test:e2e -- <spec>`                        | Menus, shortcuts, clipboard, activation, save (Windows and macOS; `FLOW_VSCODE_PATH` overrides VS Code discovery)                                                                                                                          |
+| `npm run test:e2e:smoke`                            | Mandatory `@smoke` E2E subset run by the gate                                                                                                                                                                                              |
+| `npm run gate:release`                              | Release gate: `lint:all`, `build:debug`, Jest, full Playwright, full E2E                                                                                                                                                                   |
+| `npm run spec:new -- <name>`                        | Scaffold `specs/<NNN>-<name>/` with `spec.md` (FR/AC), `plan.md`, `tasks.md` and `checklist.md`; durability starts here, not in `tmp/`                                                                                                     |
+| `npm run mockup:new -- <name> --html <path>`        | Extract mockup frames, copy the mockup HTML into `specs/<NNN>-<name>/`, and create the spec, frame manifest and itemised acceptance checklist before UI work                                                                               |
+| `npm run eval:agent -- list\|check\|grade\|run`     | Agent eval suite (`harness/evals/`): list tasks, validate tasks, grade a tree, or run isolated trials and write results/transcripts under `specs/187-agent-evals/runs/`                                                                    |
+| `npm run acceptance:verify -- <file>`               | Run complete-row checks; write screenshot, required-item and production-surface hashes to the evidence file                                                                                                                                |
+| `npm run lint:acceptance`                           | Gate check for spec/manifest coverage, required items, stale surfaces/screenshots and evidence (part of `lint:all`)                                                                                                                        |
+| `npm run generate:settings-schema`                  | After editing `config/settingsRegistry.ts`                                                                                                                                                                                                 |
+| `npm run generate:command-palette`                  | After adding or changing a `palette` entry in `shared/editorCommandMeta.ts` (`lint:arch` checks it)                                                                                                                                        |
+| `npm run generate:skills`                           | After changing `syntaxRegistry.ts` or a skill under `skills/`; rewrites generated blocks and `.opencode/skills/` copies (`skillSections.test.ts` checks it)                                                                                |
+| `npm run generate:design-tokens`                    | After changing a token file; rewrites `harness/docs/DESIGN-TOKENS.md` (`lint:design-tokens-doc` checks it)                                                                                                                                 |
+| `npm run wave:next`                                 | Starts the next pending refactor wave in a fresh OpenCode session; `-- --dry-run` previews, `-- --only <id>` guards, `-- --max-waves <n>` caps                                                                                             |
+| `npm run wave:finish -- <wave-id>`                  | Finishes a wave through `finish-feature` and advances the chain on success                                                                                                                                                                 |
+| `npm run lint:arch` / `lint:css` / `lint:dead-code` | Structural / design-token / knip rules                                                                                                                                                                                                     |
+| `npm run lint:docs` / `lint:specs` / `lint:evals`   | Inline agent-doc pointers and scripts resolve / spec workflow, status and traceability are valid / agent eval tasks are valid                                                                                                              |
+| `codegraph status`                                  | Is the local CodeGraph index present and fresh (`codegraph sync` refreshes it; optional — skip and use `rg` when absent)                                                                                                                  |
+| `npm ci --ignore-scripts`                           | Fresh git worktree bootstrap (TESTING.md worktree gotcha)                                                                                                                                                                                  |
 
 ## Git hooks
 
@@ -238,11 +238,11 @@ A delegated agent merges only when its brief says so.
 The lifecycle is three scripts (ADR 0019). Each does its own checks and
 cleanup, so nothing depends on remembering a step:
 
-| Step   | Command                           | Does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Step   | Command                           | Does                                                                                                                                                                                                                                                                                  |
+| ------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Start  | `npm run feature:start -- <name>` | Worktree `.opencode/worktrees/<name>` from `develop`, records the owning spec (`--spec specs/<NNN>-<name>` or a matching spec folder), links the main checkout's `node_modules` when `package-lock.json` matches else `npm ci` (`--no-reuse-deps` forces `npm ci`). Then `cd` into it and make that directory the agent session Location (start the session there or move it; a shell `cd` alone does not move it) so reviewer artifact permissions and cost tracking use the worktree |
-| Gate   | `npm run gate`                    | Checks the stamp first without the queue; on a miss waits in the same repo-wide FIFO lifecycle queue as finish, rechecks the stamp inside, then runs the required levels from `harness/config/validation.json` into one log in the job `tmp/`, prints a line per level and the last 40 lines of a failure, and stamps the clean HEAD with per-level results, tier and platform, releasing the queue in `finally`                                                                       |
-| Finish | `npm run feature:finish`          | Waits in the repo-wide FIFO lifecycle queue, gates unless the stamp matches HEAD (the internal gate reuses the finish hold through its matching token), merges into `develop`, adds the cost row to the owning spec's `cost.md` and removes branch notes on `develop`, `npm test` on `develop` when the base moved, removes the worktree and its branch, pushes `develop` to `origin`; releases the queue even on failure                                                              |
+| Gate   | `npm run gate`                    | Checks the stamp first without the queue; on a miss waits in the same repo-wide FIFO lifecycle queue as finish, rechecks the stamp inside, then runs the required levels from `harness/config/validation.json` into one log in the job `tmp/`, prints a line per level and the last 40 lines of a failure, and stamps the clean HEAD with per-level results, tier and platform, releasing the queue in `finally` |
+| Finish | `npm run feature:finish`          | Waits in the repo-wide FIFO lifecycle queue, gates unless the stamp matches HEAD (the internal gate reuses the finish hold through its matching token), merges into `develop`, adds the cost row to the owning spec's `cost.md` and removes branch notes on `develop`, `npm test` on `develop` when the base moved, removes the worktree and its branch, pushes `develop` to `origin`; releases the queue even on failure |
 
 After the finish, leave the worktree: it is gone already, so `cd` back to the
 main checkout. On Windows a worktree whose directory is the shell's cwd cannot
@@ -502,7 +502,7 @@ confusable neighbouring UI.
   integration cannot move it). Specs created on or before 2026-12-29 are
   grandfathered; specs created after 2026-12-29 must declare `**Surfaces**:`
   (or `Surfaces: none (internal, why)`), at least one Journey AC (`AC-###
-(Journey, FR-###)`), `**Default state**:`, a `**Visual evidence**:` line
+  (Journey, FR-###)`), `**Default state**:`, a `**Visual evidence**:` line
   naming an existing tracked image under `specs/` (or `none (no UI, why)` for
   a non-UI surface), and a `Distinct from X by Y` line. Default-off flags also
   need `**Owner decision**:` and `**Hand-test**:` instructions naming the
@@ -511,7 +511,7 @@ confusable neighbouring UI.
   dispatcher/surface; catalogue contracts enumerate from the live registry at
   runtime and are exercised on confirm and cancel; a hand-maintained allowlist
   of contract-breakers is banned. See `harness/docs/TESTING.md § Validation
-feedback loop`.
+  feedback loop`.
 - **Escaped-defect log.** Hand-test escapes are recorded in
   `harness/state/escaped-defects.json` with classification `spec-gap`,
   `seam-untested`, `fixture-scale`, `default-state` or `visual-judgement`, the
@@ -629,24 +629,23 @@ artifact rather than a daily profile with inherited settings:
 
 **Evidence record** (one per RC; "not run" is a result, silence is not):
 
-| Field                                                                           | Value                                                   |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Date / tester / machine                                                         |                                                         |
-| VSIX file, version and SHA-256                                                  |                                                         |
-| Git SHA the VSIX was built from                                                 |                                                         |
-| VS Code version and OS                                                          |                                                         |
-| Profile                                                                         | clean (`--user-data-dir` + `--extensions-dir`) or daily |
-| Panel visible by default, no setting touched                                    | pass / fail                                             |
-| One-column build check (no Note/Workspace/Skills/Setup tabs)                    | pass / fail                                             |
-| Open-note checks (This note, Continue, Create, health, Skills Library, palette) | pass / fail                                             |
-| Legacy `flow.home.enabled: false` ignored after reload                          | pass / fail                                             |
-| Screenshot evidence filed at                                                    |                                                         |
-| Defects / residuals                                                             |                                                         |
+| Field | Value |
+| ----- | ----- |
+| Date / tester / machine | |
+| VSIX file, version and SHA-256 | |
+| Git SHA the VSIX was built from | |
+| VS Code version and OS | |
+| Profile | clean (`--user-data-dir` + `--extensions-dir`) or daily |
+| Panel visible by default, no setting touched | pass / fail |
+| One-column build check (no Note/Workspace/Skills/Setup tabs) | pass / fail |
+| Open-note checks (This note, Continue, Create, health, Skills Library, palette) | pass / fail |
+| Legacy `flow.home.enabled: false` ignored after reload | pass / fail |
+| Screenshot evidence filed at | |
+| Defects / residuals | |
 
 ## Releasing
 
 Releases are cut directly from `develop` and published to:
-
 - the **VS Code Marketplace** (extension `kamransethi.gpt-ai-markdown-editor`, display name **Flow Markdown Editor**, publisher `kamransethi`),
 - **Open VSX** (`kamransethi/gpt-ai-markdown-editor`),
 - a **GitHub Release** on this repo with the primary `.vsix` attached, and
