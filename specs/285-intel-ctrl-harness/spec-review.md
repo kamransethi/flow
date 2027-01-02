@@ -1,6 +1,6 @@
 # Spec review: intel-ctrl-harness
 
-- **Spec**: specs/283-intel-ctrl-harness
+- **Spec**: specs/285-intel-ctrl-harness
 - **Verdict**: pass
 - **Reviewer**: flow-spec-reviewer
 - **Model**: openrouter/~z-ai/glm-flash-latest

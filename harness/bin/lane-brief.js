@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Compose a FlowCtrl lane brief with the FlowIntel protocol, the FlowCtrl lane
- * contract and an advisory index-freshness line (spec 283).
+ * contract and an advisory index-freshness line (spec 285).
  *
  *   node harness/bin/lane-brief.js <brief-file> [--out <file>]
  *

@@ -115,7 +115,7 @@ describe("session start", () => {
     expect(text).toContain("REVIEWER MODEL WARNING: unavailable:");
   });
 
-  it("shows one advisory FlowIntel freshness line when provided (spec 283)", () => {
+  it("shows one advisory FlowIntel freshness line when provided (spec 285)", () => {
     const base = {
       branch: "feat/x",
       worktree: "/r",

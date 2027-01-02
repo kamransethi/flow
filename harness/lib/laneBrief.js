@@ -2,7 +2,7 @@
 /**
  * harness/lib/laneBrief.js — FlowIntel query-first protocol, FlowCtrl lane
  * contract and advisory index freshness for `lane:brief` and `session:start`
- * (spec 283). Advisory only: nothing here blocks gate or finish.
+ * (spec 285). Advisory only: nothing here blocks gate or finish.
  */
 
 const DEFAULT_HEALTH_URL = "http://100.66.153.127:8766/health";

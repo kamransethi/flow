@@ -37,7 +37,7 @@ const lib = createRequire(__filename)(
 const SHA = "395ddb79933bc0b074f0327c9f959dc5bb4cb7b0";
 const OLD = "4e160843e2d130b30aa840a69dc0a24f63729b45";
 
-describe("lane brief preamble (spec 283)", () => {
+describe("lane brief preamble (spec 285)", () => {
   it("classifies indexed vs origin freshness", () => {
     expect(lib.classifyFreshness({ indexedSha: SHA, originSha: SHA })).toBe(
       "fresh",

@@ -1,6 +1,6 @@
 # Feature Specification: intel-ctrl-harness
 
-**Spec**: `283-intel-ctrl-harness`
+**Spec**: `285-intel-ctrl-harness`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
 **Status**: Implemented (2027-01-02)
@@ -84,7 +84,7 @@ Flow's harness, FlowIntel and FlowCtrl share no contract. The standing rule "Lan
 - AC-001: `harness/tests/factorySkills.test.ts`.
 - AC-002/AC-004: `harness/tests/laneBrief.test.ts`.
 - AC-003: `harness/tests/sessionStart.test.ts`.
-- AC-005: commands above plus `specs/283-intel-ctrl-harness/review.md` <!-- lint-docs-ignore -->.
+- AC-005: commands above plus `specs/285-intel-ctrl-harness/review.md` <!-- lint-docs-ignore -->.
 
 ## Files
 
@@ -97,4 +97,4 @@ Flow's harness, FlowIntel and FlowCtrl share no contract. The standing rule "Lan
 | `package.json`                                                                     | `lane:brief` script                                  |
 | `harness/tests/laneBrief.test.ts`, `factorySkills.test.ts`, `sessionStart.test.ts` | Focused harness tests                                |
 | `.specify/assessments/intel-ctrl-harness/`                                         | Pre-spec assessment record                           |
-| `specs/283-intel-ctrl-harness/*`                                                   | Spec, plan, tasks, checklist, review artifact        |
+| `specs/285-intel-ctrl-harness/*`                                                   | Spec, plan, tasks, checklist, review artifact        |

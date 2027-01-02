@@ -25,7 +25,7 @@
 - `harness/lib/sessionState.js`, `harness/bin/session-start.js`.
 - `AGENTS.md`, `harness/HARNESS.md`, `harness/docs/WORKFLOW.md`, `harness/README.md`.
 - Tests: `harness/tests/laneBrief.test.ts`, `harness/tests/sessionStart.test.ts`, `harness/tests/factorySkills.test.ts`.
-- Record: `specs/283-intel-ctrl-harness/*`, `.specify/assessments/intel-ctrl-harness/*`.
+- Record: `specs/285-intel-ctrl-harness/*`, `.specify/assessments/intel-ctrl-harness/*`.
 
 ## Risks and out of scope
 

@@ -37,7 +37,7 @@ merge-base; Head is the branch tip.
   Related nit: a `health` object with an empty sha renders the "health
   unreachable" wording; unreachable in practice since `fetchFlowintelHealth`
   already maps that to `null`.
-- **[info] harness/lib/laneBrief.js:8 vs specs/283-intel-ctrl-harness/plan.md:17,32** —
+- **[info] harness/lib/laneBrief.js:8 vs specs/285-intel-ctrl-harness/plan.md:17,32** —
   plan says timeout 1000 ms / "~1 s"; code uses 800 ms. Harmless; align one side
   or leave with a note.
 - **[info] harness/lib/laneBrief.js:23-26** — SHA comparison is case-sensitive;
