@@ -140,7 +140,19 @@ describe("release.mjs dry-run", () => {
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("Release readiness is not stamped");
     expect(r.stderr).toContain("npm run release:ready");
-    expect(r.stdout).not.toContain("✓ Registry tokens");
+    expect(r.stdout).not.toContain("✓ Release readiness stamped");
+  });
+
+  it("accepts a fast release when the readiness stamp covers HEAD", () => {
+    setup(PKG, NOTES);
+    const stamp = path.join(
+      root,
+      git(["rev-parse", "--git-path", "flow-release-gate"]),
+    );
+    fs.writeFileSync(stamp, `${git(["rev-parse", "HEAD"])}\n`);
+    const r = release([]);
+    expect(r.stdout).toContain("✓ Release readiness stamped");
+    expect(r.stderr).not.toContain("Release readiness is not stamped");
   });
 
   it("previews an empty [Unreleased] instead of failing before notes are drafted", () => {
