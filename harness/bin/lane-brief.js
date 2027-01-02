@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Compose a FlowCtrl lane brief with the FlowIntel protocol, the FlowCtrl lane
+ * Compose a Flow Control lane brief with the Flow Intel protocol, the Flow Control lane
  * contract and an advisory index-freshness line (spec 285).
  *
  *   node harness/bin/lane-brief.js <brief-file> [--out <file>]
  *
- * Advisory only: FlowIntel unreachable still prints preamble + brief, exit 0.
+ * Advisory only: Flow Intel unreachable still prints preamble + brief, exit 0.
  */
 "use strict";
 

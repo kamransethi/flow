@@ -1,13 +1,13 @@
 ---
 id: "0027"
-title: "Superpowers discipline on the Flow harness"
+title: "Superpowers discipline on the Flow Harness"
 status: active
 date: "2026-12-21"
 amends: ["0019"]
 related: ["0009", "0018", "0025"]
 ---
 
-# ADR 0027 — Superpowers discipline on the Flow harness
+# ADR 0027 — Superpowers discipline on the Flow Harness
 
 ## Rule
 
@@ -71,7 +71,7 @@ are instructional except for the artifact checks in the eval suite.
 
 ## Why
 
-The Flow harness is mechanically stronger than the upstream skills pack
+The Flow Harness is mechanically stronger than the upstream skills pack
 (guardrail lints, tracked specs, acceptance hashes, gate stamps, worktrees,
 ADRs, state, cost and evals) but it was cognitively expensive and missed
 three behaviours: an explicit paraphrase recorded in the spec, a systematic

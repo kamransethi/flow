@@ -25,7 +25,7 @@ merge-base; Head is the branch tip.
   the owner's machine they hit the real tailnet `/health` and elsewhere attempt a
   connection for up to 800 ms each. Outcomes stay correct either way (the temp
   repos have no `origin/develop`, so the line is `unknown` regardless, and the
-  `FlowIntel: index status unknown` assertion holds). Resolution: add the
+  `Flow Intel: index status unknown` assertion holds). Resolution: add the
   `FLOWINTEL_HEALTH_URL: "http://127.0.0.1:1/health"` override to those tests'
   env (only the test at line 363 has it). Not blocking; hermeticity/latency only.
 - **[low] harness/lib/laneBrief.js:69-72, 105-110** — `indexed_develop_sha` is

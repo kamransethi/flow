@@ -5,7 +5,7 @@
 
 ## Approach
 
-- Re-verify the four items with FlowIntel MCP queries and repository source, then add one linked section to `ROADMAP.md`.
+- Re-verify the four items with Flow Intel MCP queries and repository source, then add one linked section to `ROADMAP.md`.
 
 ## Architecture and contracts
 

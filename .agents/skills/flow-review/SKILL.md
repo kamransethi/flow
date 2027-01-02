@@ -1,6 +1,6 @@
 ---
 name: flow-review
-description: Bounded fresh-agent review for changes touching shared contracts, security or trust boundaries, the harness or .opencode/agents — one reviewer, a retained review.md artifact and blocking critical findings.
+description: Bounded fresh-agent review for changes touching shared contracts, security or trust boundaries, Flow Harness or .opencode/agents — one reviewer, a retained review.md artifact and blocking critical findings.
 ---
 
 # flow-review

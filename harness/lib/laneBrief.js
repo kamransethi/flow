@@ -1,6 +1,6 @@
 "use strict";
 /**
- * harness/lib/laneBrief.js — FlowIntel query-first protocol, FlowCtrl lane
+ * harness/lib/laneBrief.js — Flow Intel query-first protocol, Flow Control lane
  * contract and advisory index freshness for `lane:brief` and `session:start`
  * (spec 285). Advisory only: nothing here blocks gate or finish.
  */
@@ -9,7 +9,7 @@ const DEFAULT_HEALTH_URL = "http://100.66.153.127:8766/health";
 const DEFAULT_TIMEOUT_MS = 800;
 
 const PROTOCOL = [
-  "## FlowIntel — query before claiming code facts",
+  "## Flow Intel — query before claiming code facts",
   "",
   "- Before planning or claiming a Flow feature exists, is missing, or how it works, query the `flowintel` MCP server (`search_capabilities`, `search_docs`, `search_code`).",
   "- Follow each response's `verdict`: `found` → answer only from `grade=relevant` hits and cite path/spec/commit; `weak` → unconfirmed, verify in code/docs; `not_found` → abstain, search the repo directly, and if found record a documentation/registry gap and add a golden question.",
@@ -17,14 +17,14 @@ const PROTOCOL = [
 ].join("\n");
 
 const LANE_CONTRACT = [
-  "## FlowCtrl lane contract",
+  "## Flow Control lane contract",
   "",
   "- Start work in a Flow feature worktree from fresh `origin/develop` (`npm run feature:start -- <name>`); never code in the canonical checkout.",
   "- Follow Flow's lifecycle: `npm run spec:new` when a spec is needed, tests first, `flow-review` for `harness/`, `src/shared/` or `.opencode/agents/` changes, `npm run gate`, then `npm run feature:finish`; write handoff and feedback fragments before the final commit.",
   "- Record unresolved owner questions/escalations in the handoff; do not answer them yourself.",
 ].join("\n");
 
-/** Compare the FlowIntel indexed SHA with origin/develop. */
+/** Compare the Flow Intel indexed SHA with origin/develop. */
 function classifyFreshness({ indexedSha, originSha } = {}) {
   if (indexedSha && originSha) {
     return indexedSha === originSha ? "fresh" : "stale";
@@ -43,11 +43,11 @@ function freshnessLine({ indexedSha, originSha } = {}) {
   if (indexedSha) {
     return `- Index freshness: unknown (indexed \`${indexedSha}\`; \`origin/develop\` unavailable); verify code facts in the repo.`;
   }
-  return "- Index freshness: unknown (FlowIntel health unreachable); verify code facts in the repo.";
+  return "- Index freshness: unknown (Flow Intel health unreachable); verify code facts in the repo.";
 }
 
 /**
- * Preamble + brief text for a FlowCtrl lane prompt. `health` is the parsed
+ * Preamble + brief text for a Flow Control lane prompt. `health` is the parsed
  * /health JSON or null when unreachable.
  */
 function buildLaneBrief({ brief = "", health = null, originSha = null } = {}) {
@@ -67,7 +67,7 @@ function buildLaneBrief({ brief = "", health = null, originSha = null } = {}) {
   ].join("\n");
 }
 
-/** Best-effort read of FlowIntel /health; null on any failure or timeout. */
+/** Best-effort read of Flow Intel /health; null on any failure or timeout. */
 async function fetchFlowintelHealth({
   url = process.env.FLOWINTEL_HEALTH_URL || DEFAULT_HEALTH_URL,
   fetchImpl = globalThis.fetch,
@@ -94,12 +94,12 @@ function formatSessionLine({ health = null, originSha = null } = {}) {
   const indexedSha = (health && health.indexed_develop_sha) || null;
   const state = classifyFreshness({ indexedSha, originSha });
   if (state === "fresh") {
-    return `FlowIntel: index ${indexedSha} matches origin/develop (fresh).`;
+    return `Flow Intel: index ${indexedSha} matches origin/develop (fresh).`;
   }
   if (state === "stale") {
-    return `FLOWINTEL WARNING: index ${indexedSha} differs from origin/develop ${originSha} (stale); query FlowIntel for background only and verify code facts in the repo.`;
+    return `FLOW INTEL WARNING: index ${indexedSha} differs from origin/develop ${originSha} (stale); query Flow Intel for background only and verify code facts in the repo.`;
   }
-  return `FlowIntel: index status unknown (health unreachable or origin/develop unavailable); verify code facts in the repo.`;
+  return `Flow Intel: index status unknown (health unreachable or origin/develop unavailable); verify code facts in the repo.`;
 }
 
 module.exports = {

@@ -1,0 +1,1 @@
+| 2027-01-02 | specs/286-ecosystem-naming | historical names were spread across specs, assessments, handoffs and generated ADR catalog; a single display-name sweep plus ADR catalog regeneration kept the diff reflow-free | none |

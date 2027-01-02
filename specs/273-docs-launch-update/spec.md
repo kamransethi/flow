@@ -30,7 +30,7 @@
 - **Goal**: make user documentation, the website docs and the marketplace README complete and accurate for the features landed since v2026.12.2701, ready for launch after Kamran hand-tests tomorrow.
 - **Scope**: README.md, docs/site pages (start, writing, diagrams, AI/CLI, knowledge, integrations, reference, comparison guide), media/walkthrough copy, CHANGELOG.md missing entries, ROADMAP.md documentation-debt resolution, and Flow Sheets screenshot reuse. Starts from the `docs-launch-audit` branch (`baa48320`) so its README Flow Home row, roadmap links, hidden-flag settings rows, tour README copy and four screenshots are preserved without duplicate edits.
 - **Assumptions / exclusions**: neutral examples only; no machine names; no credential or env reads; no deploy, publish, release build or version bump; no product code or settings changed; no recapture of remaining feature-tour media.
-- **Confirmed paraphrase**: overnight docs update using FlowIntel, the changelog and every feature added since v2026.12.2701; coordinate with the `docs-launch-audit` branch and merge cleanly; report changed pages, gaps and residuals in the morning.
+- **Confirmed paraphrase**: overnight docs update using Flow Intel, the changelog and every feature added since v2026.12.2701; coordinate with the `docs-launch-audit` branch and merge cleanly; report changed pages, gaps and residuals in the morning.
 
 ## Approaches considered
 

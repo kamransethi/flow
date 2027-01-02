@@ -21,7 +21,7 @@
 
 ## Understanding
 
-- **Goal**: add an evidence-based, assessment-first stage to the Flow harness that runs before a non-trivial spec is written, using GitHub Spec Kit's upstream `assess` extension as-is and bounded DeepSeek subagents for concept prototyping and viability checks.
+- **Goal**: add an evidence-based, assessment-first stage to the Flow Harness that runs before a non-trivial spec is written, using GitHub Spec Kit's upstream `assess` extension as-is and bounded DeepSeek subagents for concept prototyping and viability checks.
 - **Scope**: adopt the upstream `assess` extension unchanged; add a thin Flow-owned `flow-assess` skill that orchestrates its five stages and dispatches DeepSeek subagents when prototyping helps; move the repository's development-workflow skills to `.agents/skills/` so other coding agents can reuse them; record the decision in ADR 0035.
 - **Assumptions / exclusions**: no bespoke assessment engine; no Superpowers; no application-code changes; no change to the existing `specs/<NNN>-<name>/` lifecycle; DeepSeek is available as an OpenCode subagent model; `.agents/skills/` is a supported cross-agent location.
 - **Confirmed paraphrase**: the owner confirmed that Flow is already GitHub Spec Kit-based, wants to use the upstream `assess` workflow as-is with only small adjustments, and wants the shared Flow skills placed where other agents such as VS Code and Antigravity can use them.

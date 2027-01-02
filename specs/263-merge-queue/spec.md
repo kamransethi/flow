@@ -19,7 +19,7 @@
 
 ## Problem
 
-The Flow harness needs merge-queue building blocks for a private merge-queue
+The Flow Harness needs merge-queue building blocks for a private merge-queue
 spec (source spec 003): a shared risk-tier and affected-test mapping, an
 affected-test selector, deterministic Jest sharding, a pre-warm helper and a
 risk-tier CLI. The slice must land without a release launch, publish, post,
@@ -47,7 +47,7 @@ claim or email.
 
 ## Outcome
 
-The Flow harness slice is implemented, reviewed and merged. Release, publish,
+The Flow Harness slice is implemented, reviewed and merged. Release, publish,
 posting, claims and email remain out of scope and unrun.
 
 ## Files

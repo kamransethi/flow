@@ -14,7 +14,7 @@ Fixed the reviewer validation frictions from spec 281: reviewer artifacts are wr
 ## Decisions
 
 - Spec review stays advisory (owner decision 2027-01-02) but is reliably invoked; no gate-blocking `spec-review.md`.
-- The `intel-ctrl-harness` FlowIntel/FlowCtrl recommendation remains a separate follow-up and is not folded into spec 282.
+- The `intel-ctrl-harness` Flow Intel/Flow Control recommendation remains a separate follow-up and is not folded into spec 282.
 - Finished spec 279/281 records are not rewritten; the retro gaps are recorded in spec 282 and the feedback row.
 
 ## Checks run

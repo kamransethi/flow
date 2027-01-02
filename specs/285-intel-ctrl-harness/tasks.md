@@ -9,7 +9,7 @@
 
 ## Phase 2: Rule and lane contract docs
 
-- [x] T003 Update `AGENTS.md`, `harness/HARNESS.md`, `harness/docs/WORKFLOW.md` (new `FlowIntel and FlowCtrl lane contract` section + index link) and `harness/README.md` with the query-first rule, freshness rule, `lane:brief` route and FlowCtrl lane contract (FR-001, FR-004, AC-001, AC-004)
+- [x] T003 Update `AGENTS.md`, `harness/HARNESS.md`, `harness/docs/WORKFLOW.md` (new `Flow Intel and Flow Control lane contract` section + index link) and `harness/README.md` with the query-first rule, freshness rule, `lane:brief` route and Flow Control lane contract (FR-001, FR-004, AC-001, AC-004)
 
 ## Phase 3: Tests and verification
 

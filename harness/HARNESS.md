@@ -1,20 +1,20 @@
-# How the Flow agent harness works
+# How the Flow Harness works
 
-This is the owner's guide to the harness (ADR 0019, amended by ADR 0027).
+This is the owner's guide to Flow Harness (ADR 0019, amended by ADR 0027).
 `harness/README.md` is the quick directory map; this file explains the system,
 what is actually enforced, and how to check its health.
 
 **Sections:**
 [The software factory](#the-software-factory) ·
 [The two layers](#the-two-layers) ·
-[FlowIntel and FlowCtrl](#flowintel-and-flowctrl) ·
+[Flow Intel and Flow Control](#flow-intel-and-flow-control) ·
 [The lifecycle](#the-lifecycle) ·
 [Skills and routing](#skills-and-routing) ·
 [Mechanically enforced vs instructional](#mechanically-enforced-vs-instructional) ·
 [Commands](#commands) ·
 [Records and where they live](#records-and-where-they-live) ·
 [Refactor waves](#refactor-waves) ·
-[Checking harness health](#checking-harness-health) ·
+[Checking Flow Harness health](#checking-flow-harness-health) ·
 [Known limits and gotchas](#known-limits-and-gotchas)
 
 ## The software factory
@@ -79,31 +79,37 @@ discipline on top. Neither replaces the other.
 | Proof and durable record | Enforce contracts, test the product and harness, preserve decisions and evidence, stamp the exact gated HEAD, merge safely, record cost and state | `harness/`, `AGENTS.md`, `specs/`, ADRs, gate stamps, acceptance evidence and evals                |
 
 The practical rule: a skill cannot prove that a review happened or that
-debugging came before a fix. The harness records what can be checked, and the
+debugging came before a fix. Flow Harness records what can be checked, and the
 skills tell the agent how to behave in between.
 
-## FlowIntel and FlowCtrl
+## Flow Intel and Flow Control
 
 Before claiming a Flow feature exists, is missing or how it works, query the
 `flowintel` MCP server (`search_capabilities`, `search_docs`, `search_code`),
 obey its `found`/`weak`/`not_found` verdicts, and cite path/spec/indexed SHA.
 An index whose `indexed_develop_sha` differs from `origin/develop` is stale:
 verify in the repo instead. `session:start` prints an advisory freshness line,
-and `npm run lane:brief -- <brief-file>` composes a FlowCtrl lane brief with
+and `npm run lane:brief -- <brief-file>` composes a Flow Control lane brief with
 the protocol, the lane contract and the freshness line. Both are advisory and
 never block `gate` or `feature:finish`. Full contract:
-`WORKFLOW.md § FlowIntel and FlowCtrl lane contract`.
+`WORKFLOW.md § Flow Intel and Flow Control lane contract`.
+
+Flow Harness owns the lifecycle (worktree, spec, review, gate, finish). Flow
+Control runs the multi-machine lane queue and supervisor; Flow Intel is the
+read-only knowledge index those lanes query first. Display names are Flow
+Control, Flow Intel and Flow Harness; technical identifiers stay lowercase
+(`flowctl`, `flowintel`, `harness/`).
 
 ## The lifecycle
 
 1. **Start the session.** `npm run session:start` prints
-   `harness/state/STATE.md`, the branch notes and the harness-feedback digest
+   `harness/state/STATE.md`, the branch notes and the Flow Harness feedback digest
    (recent `harness/state/feedback/` fragments and check-ids repeated
    across rows, flagged as graduation candidates), then removes finished
    worktrees from earlier sessions.
 2. **Understand before planning.** `flow-build` reads the relevant code and
-   docs, queries FlowIntel first (`found`/`weak`/`not_found`, see § FlowIntel
-   and FlowCtrl), asks only decision-changing questions, and states the goal,
+   docs, queries Flow Intel first (`found`/`weak`/`not_found`, see § Flow Intel
+   and Flow Control), asks only decision-changing questions, and states the goal,
    scope, assumptions, exclusions and paraphrase. For a non-trivial feature or
    ambiguous idea, `flow-assess` first runs GitHub Spec Kit's upstream
    `assess` stages (with bounded DeepSeek prototypes when useful) and stops on
@@ -193,7 +199,7 @@ rule for new work. AI/agent behaviour is documented by artifact evals under
 
 | Command                                                               | Purpose                                                                                                                                                                    |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run session:start`                                               | Print state, branch notes and the harness-feedback digest (recent rows, repeated check-ids as graduation candidates), clean finished worktrees (`--no-clean` reports only) |
+| `npm run session:start`                                               | Print state, branch notes and the Flow Harness feedback digest (recent rows, repeated check-ids as graduation candidates), clean finished worktrees (`--no-clean` reports only) |
 | `npm run feature:start -- <name>`                                     | Create a worktree from `develop` for isolated work and record its owning spec (`--spec` or matching spec folder)                                                           |
 | `npm run spec:new -- <name>`                                          | Scaffold `spec.md`, `plan.md`, `tasks.md`, `checklist.md`                                                                                                                  |
 | `npm run adr:new -- <name>`                                           | Scaffold the next free `docs/adr/` record and refresh the index and catalog                                                                                                |
@@ -245,7 +251,7 @@ pausing. With an empty queue (`waves: []`) `npm run wave:next` reports no
 pending waves. Machinery details are in `harness/docs/WORKFLOW.md § Refactor
 wave chain`.
 
-## Checking harness health
+## Checking Flow Harness health
 
 Run these in the main checkout:
 

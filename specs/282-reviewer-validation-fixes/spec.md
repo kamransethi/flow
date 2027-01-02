@@ -27,7 +27,7 @@
 
 - **Goal**: fix the validation-harness frictions observed during spec 281 so reviewers can write their own artifacts from a feature worktree, mechanical misses such as stale existing tests are caught by review, shell guidance works on every machine, the advisory spec reviewer is reliably invoked without blocking the gate, and the retro gaps are recorded in harness state.
 - **Scope**: reviewer agent permissions for worktree-relative artifact paths; stale-test/spec conflict checks in the flow-review contract; host-agnostic shell guidance; required advisory spec-review dispatch in `flow-build`, checklist scaffolding and a non-failing `lint:specs` advisory notice; worktree session-Location guidance for artifact writes and cost accounting; the retro feedback record; matching harness tests and docs.
-- **Assumptions / exclusions**: spec review stays advisory per the owner's 2027-01-02 decision; the `intel-ctrl-harness` assessment (FlowIntel/FlowCtrl contract) is a separate follow-up and is not folded in; spec 279/281 finished records are not rewritten; model pins and `opencode.json` are unchanged; no product UI, no FlowCtrl changes and no change to `agent-cost` database queries.
+- **Assumptions / exclusions**: spec review stays advisory per the owner's 2027-01-02 decision; the `intel-ctrl-harness` assessment (Flow Intel/Flow Control contract) is a separate follow-up and is not folded in; spec 279/281 finished records are not rewritten; model pins and `opencode.json` are unchanged; no product UI, no Flow Control changes and no change to `agent-cost` database queries.
 - **Confirmed paraphrase**: the owner approved keeping the spec reviewer advisory but reliably invoked, and keeping this enhancement focused on reviewer validation fixes rather than the `intel-ctrl-harness` recommendation.
 
 ## Approaches considered
@@ -35,7 +35,7 @@
 - **Option 1**: require `spec-review.md` at the gate. Rejected: owner chose advisory spec review; a blocking artifact would also fail specs whose review happens before the permission/reliability fixes land.
 - **Option 2**: keep spec review advisory and rely on prose only. Rejected: spec 281 skipped it with nothing visible in any check.
 - **Option 3 (chosen)**: keep the verdict advisory, make dispatch a required `flow-build` step, add a spec-review item to the new-spec checklist scaffold, and print a non-failing `lint:specs` advisory notice when a spec-kit spec has no `spec-review.md`.
-- **Reviewer write fix**: broaden edit permissions to both the owning spec folder and worktree-relative spec folders (`.opencode/worktrees/*/specs/*/`), and direct the parent session to the worktree Location; relying on Location alone would break sessions started from the main checkout, including FlowCtrl-style launches.
+- **Reviewer write fix**: broaden edit permissions to both the owning spec folder and worktree-relative spec folders (`.opencode/worktrees/*/specs/*/`), and direct the parent session to the worktree Location; relying on Location alone would break sessions started from the main checkout, including Flow Control-style launches.
 - **Stale-test blind spot**: add an explicit existing-test/spec conflict check to both the flow-review skill and the reviewer agent prompt; the gate remains the backstop for test execution.
 
 ## Problem
@@ -75,7 +75,7 @@ Spec 281 exposed five gaps in the validation harness: a `flow-reviewer` and `flo
 ## Out of scope
 
 - Gate-blocking spec review or automatic semantic grading of reviewer findings.
-- The `intel-ctrl-harness` FlowIntel/FlowCtrl recommendation; it remains a separate assessment and spec.
+- The `intel-ctrl-harness` Flow Intel/Flow Control recommendation; it remains a separate assessment and spec.
 - Rewriting the finished spec 279/281 records or historical `cost.md` rows.
 - Changing reviewer model pins, `opencode.json`, `agent-cost` database queries or product UI.
 

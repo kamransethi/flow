@@ -1,6 +1,6 @@
-# Agent harness
+# Flow Harness
 
-Everything that guides, constrains or records AI agent work on Flow lives here (ADR 0019). App code is in `src/`. App build, package and release scripts are in `scripts/`. `AGENTS.md` at the repo root is the entry point and points into `docs/` here. For a plain-language explanation of the whole system, read [HARNESS.md](HARNESS.md).
+Flow Harness is everything that guides, constrains or records AI agent work on Flow; it lives here (ADR 0019). App code is in `src/`. App build, package and release scripts are in `scripts/`. `AGENTS.md` at the repo root is the entry point and points into `docs/` here. For a plain-language explanation of the whole system, read [HARNESS.md](HARNESS.md).
 
 ## Feature lifecycle
 
@@ -23,7 +23,7 @@ Ordered architecture refactor waves and multi-phase spec phases live in `harness
 
 | Path | Holds |
 |---|---|
-| `bin/` | Entry points: `start-feature`, `gate`, `finish-feature`, `chain-next`, `wave-finish`, `session-start`, `clean-worktrees`, `agent-cost`, `install-git-hooks`, `spec-new` (scaffold spec/plan/tasks/checklist), `adr-new` (scaffold the next ADR and refresh the index/catalog), `acceptance` (`new` scaffolds mockup spec + manifest + checklist under the spec and copies the mockup into it, `verify`, `check`), `agent-eval` (`list`, `check`, `grade`, `run` the tracked agent eval suite), `docs-delta` (what changed since the last docs refresh, for the `flow-docs` skill), `check-review-model` (reviewer model preflight), `lane-brief` (FlowIntel protocol, lane contract and freshness preamble for FlowCtrl lane briefs) |
+| `bin/` | Entry points: `start-feature`, `gate`, `finish-feature`, `chain-next`, `wave-finish`, `session-start`, `clean-worktrees`, `agent-cost`, `install-git-hooks`, `spec-new` (scaffold spec/plan/tasks/checklist), `adr-new` (scaffold the next ADR and refresh the index/catalog), `acceptance` (`new` scaffolds mockup spec + manifest + checklist under the spec and copies the mockup into it, `verify`, `check`), `agent-eval` (`list`, `check`, `grade`, `run` the tracked agent eval suite), `docs-delta` (what changed since the last docs refresh, for the `flow-docs` skill), `check-review-model` (reviewer model preflight), `lane-brief` (Flow Intel protocol, lane contract and freshness preamble for Flow Control lane briefs) |
 | `lib/` | Their logic, pure where possible (including `waveQueue.js`, `waveRunner.js`, `reviewPolicy.js` and `reviewerModel.js`) |
 | `checks/` | Guardrail lints that `npm run lint:all` runs (`lint-architecture`, `lint-docs`, `lint-specs`, `lint-message-contracts`, …) plus `lint-review`, a gate level that requires a `review.md` metadata block covering risky diffs |
 | `checks/baselines/` | Shrink-only ratchet baselines (ADR 0012) |
@@ -34,11 +34,11 @@ Ordered architecture refactor waves and multi-phase spec phases live in `harness
 | `state/` | `STATE.md` (curated Now/Next, edited on `develop`), `handoffs/` (one file per session), `feedback/` (one file per run's feedback row), `branches/` (per-branch notes) |
 | `githooks/` | Tracked git hooks. `npm install` runs `install-git-hooks`, which points `core.hooksPath` here |
 | `config/` | `validation.json` (required gate levels per changed path and the documentation tier), `waves.json` (the ordered wave and spec-phase manifest; empty when nothing is queued) |
-| `tests/` | Jest tests of the harness itself |
+| `tests/` | Jest tests of Flow Harness itself |
 
 Host-mandated files stay where agents look for them: `AGENTS.md`, `.opencode/agents/` (unattended `flow-wave`; pinned `flow-reviewer` and `flow-spec-reviewer`), and `.agents/skills/` (portable Flow development-workflow skills: `flow-assess`, `flow-build`, `flow-debug`, `flow-docs`, `flow-release`, `flow-review`, `flow-ui`). Upstream GitHub Spec Kit integration files live under `.specify/` and its generated skills under `.agents/skills/speckit-*`; pre-spec assessment artifacts live under `.specify/assessments/<slug>/`. `.opencode/skills/` holds only the generated dogfood copies of bundled product skills; `skills-lock.json` is empty so `lint:docs` scans every Flow-owned skill and skips vendored and upstream Spec Kit skills.
 
-## Changing the harness
+## Changing the Flow Harness
 
 - A new script goes in `bin/`, with its logic in `lib/` and a test in `tests/`. Add an `npm run` alias in `package.json` if agents call it.
 - A new guardrail goes in `checks/` and into `lint:all` (or the gate's `always`/`documentation.levels` when it must run after review, like `lint:review`). Cite its rule id in `AGENTS.md § Invariants`.

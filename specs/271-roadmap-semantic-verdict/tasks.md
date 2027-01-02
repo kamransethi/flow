@@ -12,4 +12,4 @@
 
 ## Phase 3: Post-landing
 
-- [x] T003 Refresh the FlowIntel index after landing and prove a roadmap query returns the new item at indexed SHA equal to `origin/develop` (FR-003, AC-003)
+- [x] T003 Refresh the Flow Intel index after landing and prove a roadmap query returns the new item at indexed SHA equal to `origin/develop` (FR-003, AC-003)
