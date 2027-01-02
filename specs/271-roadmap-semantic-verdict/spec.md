@@ -42,13 +42,13 @@ Built-in semantic search (spec 165) has no similarity threshold or not-found ver
 ## User scenarios
 
 - As a maintainer, I can open `ROADMAP.md` and see the semantic search not-found verdict tracked as a Later direction with its evidence.
-- As a future implementer, I can follow the item to return best cosine plus a calibrated `found`/`weak`/`not_found` verdict, mirroring FlowIntel's verdict design once proven.
+- As a future implementer, I can follow the item to return best cosine plus a calibrated `found`/`weak`/`not_found` verdict, mirroring Flow Intel's verdict design once proven.
 
 ## Requirements
 
-- **FR-001**: `ROADMAP.md` Later carries one item for semantic search's not-found verdict: return best cosine plus a calibrated `found`/`weak`/`not_found` verdict, mirror FlowIntel's verdict design once proven, citing spec 165 and `src/core/graph/queries/semantic.ts`.
+- **FR-001**: `ROADMAP.md` Later carries one item for semantic search's not-found verdict: return best cosine plus a calibrated `found`/`weak`/`not_found` verdict, mirror Flow Intel's verdict design once proven, citing spec 165 and `src/core/graph/queries/semantic.ts`.
 - **FR-002**: the item uses neutral public wording with no machine names, private paths or customer examples, and no code, product, release or publish behavior changes.
-- **FR-003**: the existing roadmap is checked first, and after landing a FlowIntel roadmap query returns the new item at indexed SHA equal to `origin/develop`.
+- **FR-003**: the existing roadmap is checked first, and after landing a Flow Intel roadmap query returns the new item at indexed SHA equal to `origin/develop`.
 
 ## Clarifications
 
@@ -56,21 +56,21 @@ Built-in semantic search (spec 165) has no similarity threshold or not-found ver
 
 ## Acceptance criteria
 
-- **AC-001** (Journey, FR-001): `ROADMAP.md` Later contains exactly one new semantic search not-found verdict item naming best cosine, calibrated `found`/`weak`/`not_found`, mirroring FlowIntel once proven, spec 165 and `src/core/graph/queries/semantic.ts`.
+- **AC-001** (Journey, FR-001): `ROADMAP.md` Later contains exactly one new semantic search not-found verdict item naming best cosine, calibrated `found`/`weak`/`not_found`, mirroring Flow Intel once proven, spec 165 and `src/core/graph/queries/semantic.ts`.
 - **AC-002** (FR-002): the documentation-tier gate passes (`lint:docs`, `lint:specs`, `lint:acceptance`, `lint:evals`, `lint:adr-catalog`, `test:harness`) with no public scrub violations.
-- **AC-003** (FR-003): pre-write check records that the landed roadmap had no such item; post-landing index refresh proves a FlowIntel roadmap query returns it at indexed SHA equal to `origin/develop`.
+- **AC-003** (FR-003): pre-write check records that the landed roadmap had no such item; post-landing index refresh proves a Flow Intel roadmap query returns it at indexed SHA equal to `origin/develop`.
 
 ## Out of scope
 
 - Implementing the threshold or verdict in `src/core/graph/queries/semantic.ts`.
-- Changing FlowIntel, the capability registry, index configuration, version, changelog, publishing or release.
+- Changing Flow Intel, the capability registry, index configuration, version, changelog, publishing or release.
 
 ## Testing
 
 - Layer: documentation tier from `harness/config/validation.json`.
 - Proof: `npm run gate` runs the documentation tier (doc lints + harness Jest).
 - Pre-write check: landed `ROADMAP.md` at `origin/develop` `0ba4f492dbc1e59dcdafd16375b7c657dde6af91` included the documentation-debt track and had no semantic search item; `src/core/graph/queries/semantic.ts` at `b6f209e7` and current `origin/develop` still sorts dot products, slices `k`, and returns the RRF score with no threshold or not-found verdict.
-- Post-landing: refresh the FlowIntel index and query the roadmap to prove the item is returned at indexed SHA equal to `origin/develop`.
+- Post-landing: refresh the Flow Intel index and query the roadmap to prove the item is returned at indexed SHA equal to `origin/develop`.
 
 ## Files
 

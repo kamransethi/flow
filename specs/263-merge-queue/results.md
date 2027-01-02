@@ -1,4 +1,4 @@
-# Spec 263 — Merge-queue optimizations (Flow harness slice)
+# Spec 263 — Merge-queue optimizations (Flow Harness slice)
 
 Branch: `merge-queue-optimizations`, cut from `origin/develop` at `473ae4f`.
 This slice was implemented on the branch without a release launch. Source spec

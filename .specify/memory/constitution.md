@@ -1,11 +1,11 @@
 # Flow Constitution
 
 Flow is a VS Code Markdown editor and knowledge graph whose agent workflow is
-defined by the repository harness.
+defined by Flow Harness.
 
 ## Core Principles
 
-### I. The harness is the authority
+### I. Flow Harness is the authority
 
 Follow `AGENTS.md`, `harness/HARNESS.md` and the owning spec. A spec, plan,
 acceptance checklist, gate stamp and ADR are durable records; chat summaries are

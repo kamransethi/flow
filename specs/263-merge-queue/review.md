@@ -1,4 +1,4 @@
-# Spec 263 — Review (Flow harness slice)
+# Spec 263 — Review (Flow Harness slice)
 
 ## Scope
 

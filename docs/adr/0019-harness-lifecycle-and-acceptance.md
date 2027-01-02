@@ -1,12 +1,12 @@
 ---
 id: "0019"
-title: "Agent harness, feature lifecycle, waves and acceptance"
+title: "Flow Harness, feature lifecycle, waves and acceptance"
 status: active
 date: "2026-11-14"
 amendedBy: ["0022", "0025", "0027", "0029", "0033", "0034", "0035"]
 ---
 
-# ADR 0019 — Agent harness, feature lifecycle, waves and acceptance
+# ADR 0019 — Flow Harness, feature lifecycle, waves and acceptance
 
 ## Rule
 

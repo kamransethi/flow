@@ -21,12 +21,12 @@
 - [ ] T009 After the active session handoff, assess `unified-diagram-experience` WIP; resolve spec 276 review findings including Vega-Lite ownership with spec 233, legacy-symbol scan scope and Surfaces; land only coherent completed phases or park the branch with a handoff (FR-001, FR-004, FR-005, FR-006, AC-001, AC-004, AC-005, AC-006)
 - [ ] T010 Complete `unified-diagram-experience` verification: integrate fresh develop, fresh `flow-reviewer` metadata, full gate, acceptance/visual evidence, finish and record branch/finish SHAs (FR-004, FR-005, AC-004, AC-005)
 
-## Phase 3: Control plane and FlowIntel
+## Phase 3: Control plane and Flow Intel
 
 - [ ] T011 Push `session-map` from a credentialed machine and merge `session-handoff-reader` + `session-map` into `flow-ops-private` `main`; verify `main` contains both commits (FR-002, FR-006, AC-002, AC-006)
 - [ ] T012 Reconcile live `/srv/flowctl` drift into the repo (`sessions.py`, `test_flowctl.py`, `desired.json`), verify repo/live parity and record evidence (FR-002, AC-002)
 - [ ] T013 Triage `origin/delegation-verification` and `origin/spec003-speculative-gates`: merge unique still-needed commits into `main` or close the branches with a note (FR-002, AC-002)
-- [ ] T014 Resolve `flow-ops-private` checkout hygiene: push `89660ec`, decide dirty `reports/gate-nightly.json` and untracked `verdict_flow.md`, keep FlowIntel branch separate from `main`, and push `flowintel` `755f9ef` (FR-002, AC-002) <!-- lint-docs-ignore -->
+- [ ] T014 Resolve `flow-ops-private` checkout hygiene: push `89660ec`, decide dirty `reports/gate-nightly.json` and untracked `verdict_flow.md`, keep Flow Intel branch separate from `main`, and push `flowintel` `755f9ef` (FR-002, AC-002) <!-- lint-docs-ignore -->
 - [ ] T015 Branch and implement the workstation execution-node follow-ups: Windows lane launch payload over stdin/temp file with a long-prompt test, default/`flow-wave` model moved off exhausted `opencode-go` or given fallback, and private-repo proof verification with tests (FR-008, AC-008)
 
 ## Phase 4: Cleanup and record fixes

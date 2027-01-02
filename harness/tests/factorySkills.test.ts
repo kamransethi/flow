@@ -384,7 +384,7 @@ describe("factory skill contracts", () => {
     expect(agents).toMatch(/harness\//);
   });
 
-  it("carries the FlowIntel protocol and FlowCtrl lane rule in AGENTS.md and HARNESS.md (spec 285)", () => {
+  it("carries the Flow Intel protocol and Flow Control lane rule in AGENTS.md and HARNESS.md (spec 285)", () => {
     const harness = read("harness", "HARNESS.md");
     for (const text of [agents, harness]) {
       expect(text).toMatch(/flowintel/i);
@@ -395,7 +395,7 @@ describe("factory skill contracts", () => {
     }
     expect(agents).toContain("npm run lane:brief");
     expect(agents).toContain(
-      "WORKFLOW.md § FlowIntel and FlowCtrl lane contract",
+      "WORKFLOW.md § Flow Intel and Flow Control lane contract",
     );
     expect(harness).toContain("npm run lane:brief");
   });

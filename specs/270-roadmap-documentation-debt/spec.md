@@ -25,8 +25,8 @@
 
 ## Understanding
 
-- **Goal**: add a documentation-debt / explain-itself track to `ROADMAP.md` covering the gaps FlowIntel found in owner-call questions (fonts, themes, capability-registry completeness) and the rule that an unanswered question becomes a documentation task.
-- **Scope**: `ROADMAP.md` plus this spec record; re-verify each item against FlowIntel MCP and repository source before writing; neutral public examples only, no machine names, private paths or customer examples.
+- **Goal**: add a documentation-debt / explain-itself track to `ROADMAP.md` covering the gaps Flow Intel found in owner-call questions (fonts, themes, capability-registry completeness) and the rule that an unanswered question becomes a documentation task.
+- **Scope**: `ROADMAP.md` plus this spec record; re-verify each item against Flow Intel MCP and repository source before writing; neutral public examples only, no machine names, private paths or customer examples.
 - **Assumptions / exclusions**: documentation only; no product, build, release, publish, new font/theme documentation pages, capability-registry edits or private operations config changes in this change.
 - **Confirmed paraphrase**: Kamran (2026-12-30 22:12 EST): document more in the roadmap as we move forward; ensure `ROADMAP.md` on `develop` carries a documentation-debt / explain-itself track with the verified fonts, themes, capability-registry and unanswered-question rule items.
 
@@ -37,12 +37,12 @@
 
 ## Problem
 
-FlowIntel answers only as well as the repository explains itself. Owner-call questions scored 10/11 top-3 on 2026-12-30 because fonts lack a user-facing list and indexed enum, themes lack a complete user-facing preset list, DOCX/Word export lacks a capability-registry entry, and there is no public roadmap record of the rule that an unanswered question becomes a documentation task.
+Flow Intel answers only as well as the repository explains itself. Owner-call questions scored 10/11 top-3 on 2026-12-30 because fonts lack a user-facing list and indexed enum, themes lack a complete user-facing preset list, DOCX/Word export lacks a capability-registry entry, and there is no public roadmap record of the rule that an unanswered question becomes a documentation task.
 
 ## User scenarios
 
 - As a maintainer, I can open `ROADMAP.md` and see the documentation debt tracked with evidence for each gap.
-- As an agent, I can follow the rule when FlowIntel cannot answer a question: write the doc or registry entry, index it, and add the question to the golden gate.
+- As an agent, I can follow the rule when Flow Intel cannot answer a question: write the doc or registry entry, index it, and add the question to the golden gate.
 
 ## Requirements
 
@@ -57,19 +57,19 @@ FlowIntel answers only as well as the repository explains itself. Owner-call que
 
 - **AC-001** (Journey, FR-001): `ROADMAP.md` has the documentation-debt section with all four items and the rule.
 - **AC-002** (FR-002): all added links and paths resolve; the documentation-tier gate passes (`lint:docs`, `lint:specs`, `lint:acceptance`, `lint:evals`, `lint:adr-catalog`, `test:harness`).
-- **AC-003** (FR-002): each item was re-verified with FlowIntel MCP and repository source before writing; the pre-write index SHA and findings are recorded in this spec. Post-landing, a roadmap/documentation query returns the new section with indexed SHA equal to `origin/develop`, and the golden gate shows no regression.
+- **AC-003** (FR-002): each item was re-verified with Flow Intel MCP and repository source before writing; the pre-write index SHA and findings are recorded in this spec. Post-landing, a roadmap/documentation query returns the new section with indexed SHA equal to `origin/develop`, and the golden gate shows no regression.
 
 ## Out of scope
 
 - Product changes, version bumps, changelog edits, publishing or release.
-- Writing the missing font/theme docs, editing the capability registry, or changing private FlowIntel operations files in this change.
+- Writing the missing font/theme docs, editing the capability registry, or changing private Flow Intel operations files in this change.
 
 ## Testing
 
 - Layer: documentation tier from `harness/config/validation.json`.
 - Proof: `npm run gate` runs the documentation tier (doc lints + harness Jest).
-- Pre-write re-verification: FlowIntel MCP at indexed `develop` SHA `b6f209e76ecdd199ef3a74ce4ffde552b7f8a880` — fonts query surfaced only ADR 0004/DESIGN § 3 and no user-facing list (the enum is in `package.json` and source settings; code search finds `settingsRegistry.ts`/`fontStacks.ts`); themes query surfaced the partial theme docs page plus specs 001/208 and ADR 0036; DOCX query surfaced export docs and ADR 0014 but capability search had no DOCX export entry; owner-call golden category has 11 questions at 10/11 top-3.
-- Post-landing: refresh the FlowIntel index, run a roadmap/documentation query and the golden gate, and record the numbers.
+- Pre-write re-verification: Flow Intel MCP at indexed `develop` SHA `b6f209e76ecdd199ef3a74ce4ffde552b7f8a880` — fonts query surfaced only ADR 0004/DESIGN § 3 and no user-facing list (the enum is in `package.json` and source settings; code search finds `settingsRegistry.ts`/`fontStacks.ts`); themes query surfaced the partial theme docs page plus specs 001/208 and ADR 0036; DOCX query surfaced export docs and ADR 0014 but capability search had no DOCX export entry; owner-call golden category has 11 questions at 10/11 top-3.
+- Post-landing: refresh the Flow Intel index, run a roadmap/documentation query and the golden gate, and record the numbers.
 
 ## Files
 

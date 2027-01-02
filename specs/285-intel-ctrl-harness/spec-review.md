@@ -21,4 +21,4 @@
 ## Residual risk
 
 - Freshness depends on a tailnet-only service; offline machines always see `unknown` (bounded 1 s) — acceptable as declared.
-- If the FlowIntel `/health` JSON shape changes (`indexed_develop_sha`), the line degrades to `unknown`; no contract test against the real service is possible in-repo.
+- If the Flow Intel `/health` JSON shape changes (`indexed_develop_sha`), the line degrades to `unknown`; no contract test against the real service is possible in-repo.

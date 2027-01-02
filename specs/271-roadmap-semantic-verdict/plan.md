@@ -21,4 +21,4 @@
 ## Risks and out of scope
 
 - Risk: wording implies the fix is queued. Mitigation: keep it under Later and state the owner chose to note it only.
-- Out of scope: code changes, FlowIntel index config, release or publish.
+- Out of scope: code changes, Flow Intel index config, release or publish.

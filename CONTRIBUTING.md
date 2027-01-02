@@ -42,7 +42,7 @@ The extension runs in two processes that talk only through typed `postMessage` c
 
 The VS Code `TextDocument` is the source of truth. The host sends the content to the webview, and the webview sends debounced edits back to be applied to the document.
 
-For the module map, data flows and where new code goes, see [`harness/docs/ARCHITECTURE.md`](./harness/docs/ARCHITECTURE.md) and the "Where new code goes" table in [`AGENTS.md`](./AGENTS.md). Existing contracts and registries are catalogued in [`harness/docs/ABSTRACTIONS.md`](./harness/docs/ABSTRACTIONS.md). Design decisions — app and agent harness — are recorded in [`docs/adr/`](./docs/adr/README.md).
+For the module map, data flows and where new code goes, see [`harness/docs/ARCHITECTURE.md`](./harness/docs/ARCHITECTURE.md) and the "Where new code goes" table in [`AGENTS.md`](./AGENTS.md). Existing contracts and registries are catalogued in [`harness/docs/ABSTRACTIONS.md`](./harness/docs/ABSTRACTIONS.md). Design decisions — app and Flow Harness — are recorded in [`docs/adr/`](./docs/adr/README.md).
 
 ## Development Workflow
 

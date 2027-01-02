@@ -5,7 +5,7 @@
 
 ## Approach
 
-- Draft `ROADMAP.md` from FlowIntel queries cross-checked against `CHANGELOG.md`, `harness/HARNESS.md`, `harness/docs/WORKFLOW.md`, recent specs and ADRs; link every item.
+- Draft `ROADMAP.md` from Flow Intel queries cross-checked against `CHANGELOG.md`, `harness/HARNESS.md`, `harness/docs/WORKFLOW.md`, recent specs and ADRs; link every item.
 
 ## Architecture and contracts
 

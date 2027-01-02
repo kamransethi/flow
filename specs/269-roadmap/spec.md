@@ -28,7 +28,7 @@
 - **Goal**: add a public `ROADMAP.md` that states what Flow is, the held launch gate, the current release line, evidenced Next/Later directions, non-goals and how the roadmap is maintained, with every claim linked to a spec, doc, ADR or changelog entry.
 - **Scope**: one root `ROADMAP.md` plus this record; neutral public examples only, launch explicitly held pending Kamran's hand-test and exact publish approval, no dates/versions/commitments beyond evidence.
 - **Assumptions / exclusions**: documentation only; no product, build, release, publish or post; no private paths, machine names or credentials; no change to `harness/state/STATE.md` (curated on develop only).
-- **Confirmed paraphrase**: Kamran (2026-12-30 22:06 EST): draft and put ROADMAP.md in the repo, index it for FlowIntel, and report when ready for the call; use FlowIntel before writing each section.
+- **Confirmed paraphrase**: Kamran (2026-12-30 22:06 EST): draft and put ROADMAP.md in the repo, index it for Flow Intel, and report when ready for the call; use Flow Intel before writing each section.
 
 ## Approaches considered
 

@@ -34,6 +34,6 @@ Overnight docs update for the launch prep: started from the `docs-launch-audit` 
 
 - Old feature-tour content is still non-neutral in source/capture: `media/readme/office.gif` (kept only because `harness/tests/releaseChecks.test.ts` names it as a sample), `scripts/docs-screenshots/capture.js` + E2E tour paths still open `04_grow_evaluation_framework.xlsx` / `01_quarterly_business_review.html`, and the public feature-tour repo needs neutral fixtures before recapturing media. Old files remain in Git history.
 - Landing feature cards still do not advertise Flow Home, Flow Sheets or `flow doctor` (docs pages/README do).
-- FlowIntel capability registry is missing a DOCX/Word export entry; that registry lives in the private ops repo, not edited here.
+- Flow Intel capability registry is missing a DOCX/Word export entry; that registry lives in the private ops repo, not edited here.
 - No recapture of writing/diagrams/office screenshots or videos beyond the office landing replacement.
 - No deploy/publish; docs site deploy workflow is release-triggered. Nothing pushed to `develop`.

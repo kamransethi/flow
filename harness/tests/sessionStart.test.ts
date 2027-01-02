@@ -115,7 +115,7 @@ describe("session start", () => {
     expect(text).toContain("REVIEWER MODEL WARNING: unavailable:");
   });
 
-  it("shows one advisory FlowIntel freshness line when provided (spec 285)", () => {
+  it("shows one advisory Flow Intel freshness line when provided (spec 285)", () => {
     const base = {
       branch: "feat/x",
       worktree: "/r",
@@ -125,19 +125,19 @@ describe("session start", () => {
     };
     const fresh = lib.buildSessionContext({
       ...base,
-      flowintelStatus: "FlowIntel: index abc matches origin/develop (fresh).",
+      flowintelStatus: "Flow Intel: index abc matches origin/develop (fresh).",
     });
     expect(fresh).toContain(
-      "FlowIntel: index abc matches origin/develop (fresh).",
+      "Flow Intel: index abc matches origin/develop (fresh).",
     );
     const stale = lib.buildSessionContext({
       ...base,
       flowintelStatus:
-        "FLOWINTEL WARNING: index old differs from origin/develop new (stale); query FlowIntel for background only and verify code facts in the repo.",
+        "FLOW INTEL WARNING: index old differs from origin/develop new (stale); query Flow Intel for background only and verify code facts in the repo.",
     });
-    expect(stale).toContain("FLOWINTEL WARNING: index old differs");
+    expect(stale).toContain("FLOW INTEL WARNING: index old differs");
     const none = lib.buildSessionContext(base);
-    expect(none).not.toContain("FlowIntel:");
+    expect(none).not.toContain("Flow Intel:");
   });
 
   it("reports the finished worktrees it removed at session start", () => {
@@ -380,7 +380,7 @@ describe("session start", () => {
         env,
       });
       expect(r.status).toBe(0);
-      expect(r.stdout).toContain("FlowIntel: index status unknown");
+      expect(r.stdout).toContain("Flow Intel: index status unknown");
       expect(fs.statSync(path.join(root, "tmp")).isDirectory()).toBe(true);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

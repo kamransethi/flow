@@ -42,7 +42,7 @@ Multiple finished or nearly finished changes are outside `origin/develop` while 
 
 - `origin/fix-crlf-lane-hygiene` (Windows CRLF root fix, lane hygiene) is pushed and previously gate-green but unmerged and carries a colliding spec number 275.
 - `unified-diagram-experience` has committed phases 1–2 plus active phase 3–5 work in the worktree; spec 276 is Draft with a `needs-changes` review and a Vega-Lite ownership conflict with spec 233.
-- The capability registry commits (`36c0ff20`, `e71cd7a5`) exist only on local pre-rewrite-history branches and are not on `develop`, although FlowIntel depends on the registry.
+- The capability registry commits (`36c0ff20`, `e71cd7a5`) exist only on local pre-rewrite-history branches and are not on `develop`, although Flow Intel depends on the registry.
 - `docs-changelog-overnight` holds real documentation fixes still missing from `develop`, with a colliding spec number 274.
 - `file-is-truth-apply-to-note` has the implementation only as uncommitted changes in a worktree while `specs/278-file-is-truth-apply-to-note` is marked Implemented on `develop`.
 - The assessment session left four `spec-review.md` files unlanded in the dirty main checkout.
@@ -54,7 +54,7 @@ Without a single inventory and ordered train, finishing items will keep collidin
 
 - As the owner, I want one spec that lists every pending merge/landing item with its branch, worktree, commit state and blocker so I can decide the order without re-auditing the repository.
 - As a lane implementer, I want collision-free spec numbers and the required review/gate metadata named for each item so my finish passes the gate first time.
-- As the factory operator, I want the private control-plane and public FlowIntel pending commits included so nothing is stranded on APPSERV only.
+- As the factory operator, I want the private control-plane and public Flow Intel pending commits included so nothing is stranded on APPSERV only.
 - As the owner, I want active-session ownership and dirty-tree hazards recorded so no lane overwrites work in progress.
 
 ## Requirements
@@ -62,7 +62,7 @@ Without a single inventory and ordered train, finishing items will keep collidin
 - **FR-001**: Record the Flow repository pending-merge inventory in `plan.md`: every unmerged local/remote branch, worktree with uncommitted work, dirty tracked/untracked artifact, merge state, ahead/behind counts and blocking reason, including `origin/fix-crlf-lane-hygiene`, `unified-diagram-experience`, the capability-registry local branches, `docs-changelog-overnight`, the `file-is-truth-apply-to-note` worktree, the dirty `spec-review.md` files and stale cleanup candidates.
 - **FR-002**: Record the private/control-plane pending merge and push inventory in `plan.md`: `flow-ops-private` branches (`session-handoff-reader`, `session-map`, `flow-knowledge-index`, older remotes), the live `/srv/flowctl` drift, the `flowintel` unpushed commit and the follow-up workstation execution-node fixes.
 - **FR-003**: Record the spec-number collisions and metadata prerequisites before landing: renumber `crlf-lane-hygiene` (currently 275) and `docs-changelog-overnight` (currently 274), align the worktree spec copy for file-is-truth with `specs/278-file-is-truth-apply-to-note`, and require spec-279 `review.md` metadata blocks with fresh `flow-reviewer` reviews where mandatory paths are touched.
-- **FR-004**: Define the ordered merge train: Phase 0 unblock (active-session guard, dirty checkout decision, number reservation), Phase 1 small high-value fixes (CRLF/lane hygiene, file-is-truth, capability registry, docs-changelog), Phase 2 unified diagram after session completion and spec fixes, Phase 3 control-plane push/merge and FlowIntel sync, Phase 4 cleanup and develop record fixes.
+- **FR-004**: Define the ordered merge train: Phase 0 unblock (active-session guard, dirty checkout decision, number reservation), Phase 1 small high-value fixes (CRLF/lane hygiene, file-is-truth, capability registry, docs-changelog), Phase 2 unified diagram after session completion and spec fixes, Phase 3 control-plane push/merge and Flow Intel sync, Phase 4 cleanup and develop record fixes.
 - **FR-005**: Record the required verification per item: gate tier/levels from `harness/config/validation.json`, mandatory `flow-reviewer` review artifact with `Base`/`Head`/`Reviewer`/`Model`/`Verdict`, `acceptance:verify` where acceptance surfaces change, `test:visual` where `src/webview/` or `src/shared/` changes, and documentation-tier checks for spec-only changes.
 - **FR-006**: Record coordination constraints: the active `unified-diagram-experience` worktree and session are read-only to this train until handoff; finishing is serial; dirty main-checkout files remain untouched unless explicitly dispositioned; pushes from the private repo or credentialed machines use the already-authenticated machine when APPSERV lacks credentials.
 - **FR-007**: Keep this spec as the tracking record: tasks stay unchecked while items are pending, status moves from Draft to In progress when the train starts and to Implemented only when every task is checked with evidence; landed items record branch/finish SHAs in `plan.md` or tasks.

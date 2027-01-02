@@ -1,6 +1,6 @@
 /** @jest-environment node */
 /**
- * Spec 283: FlowIntel protocol + FlowCtrl lane contract preamble and advisory
+ * Spec 283: Flow Intel protocol + Flow Control lane contract preamble and advisory
  * freshness for `lane:brief` and `session:start`.
  */
 import * as fs from "fs";
@@ -55,8 +55,8 @@ describe("lane brief preamble (spec 285)", () => {
       health: { indexed_develop_sha: SHA },
       originSha: SHA,
     });
-    expect(text).toContain("## FlowIntel — query before claiming code facts");
-    expect(text).toContain("## FlowCtrl lane contract");
+    expect(text).toContain("## Flow Intel — query before claiming code facts");
+    expect(text).toContain("## Flow Control lane contract");
     expect(text).toContain("`found`");
     expect(text).toContain("`weak`");
     expect(text).toContain("`not_found`");
@@ -77,7 +77,7 @@ describe("lane brief preamble (spec 285)", () => {
     expect(stale).toContain(SHA);
     const unknown = lib.buildLaneBrief({ brief: "x", health: null });
     expect(unknown).toContain("Index freshness: unknown");
-    expect(unknown).toContain("FlowIntel health unreachable");
+    expect(unknown).toContain("Flow Intel health unreachable");
   });
 
   it("formats one advisory session line for fresh, stale and unknown", () => {
@@ -92,7 +92,7 @@ describe("lane brief preamble (spec 285)", () => {
         health: { indexed_develop_sha: OLD },
         originSha: SHA,
       }),
-    ).toMatch(/^FLOWINTEL WARNING: .*stale/);
+    ).toMatch(/^FLOW INTEL WARNING: .*stale/);
     expect(lib.formatSessionLine({ health: null })).toContain(
       "index status unknown",
     );
@@ -135,7 +135,7 @@ describe("lane brief preamble (spec 285)", () => {
     expect(badShape).toBeNull();
   });
 
-  it("composes a brief with preamble via the CLI and still exits 0 when FlowIntel is unreachable", () => {
+  it("composes a brief with preamble via the CLI and still exits 0 when Flow Intel is unreachable", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lane-brief-"));
     const briefFile = path.join(dir, "brief.md");
     const outFile = path.join(dir, "out.md");
@@ -152,9 +152,9 @@ describe("lane brief preamble (spec 285)", () => {
       });
       expect(r.status).toBe(0);
       expect(r.stdout).toContain(
-        "## FlowIntel — query before claiming code facts",
+        "## Flow Intel — query before claiming code facts",
       );
-      expect(r.stdout).toContain("## FlowCtrl lane contract");
+      expect(r.stdout).toContain("## Flow Control lane contract");
       expect(r.stdout).toContain("Lane task: fix the widget");
 
       const withOut = spawnSync(
@@ -183,10 +183,10 @@ describe("lane brief preamble (spec 285)", () => {
   it("documents the rule and lane contract where lint:docs can resolve them", () => {
     const workflow = read("harness", "docs", "WORKFLOW.md");
     expect(workflow).toContain(
-      "[FlowIntel and FlowCtrl lane contract](#flowintel-and-flowctrl-lane-contract)",
+      "[Flow Intel and Flow Control lane contract](#flow-intel-and-flow-control-lane-contract)",
     );
     const section = workflow.slice(
-      workflow.indexOf("## FlowIntel and FlowCtrl lane contract"),
+      workflow.indexOf("## Flow Intel and Flow Control lane contract"),
       workflow.indexOf("## Commit convention"),
     );
     expect(section).toContain("npm run lane:brief");
@@ -195,7 +195,7 @@ describe("lane brief preamble (spec 285)", () => {
     expect(section).toContain("origin/develop");
     expect(read("harness", "README.md")).toContain("`lane-brief`");
     expect(read("harness", "HARNESS.md")).toContain(
-      "## FlowIntel and FlowCtrl",
+      "## Flow Intel and Flow Control",
     );
   });
 });

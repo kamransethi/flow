@@ -1,6 +1,6 @@
 # Agent eval suite
 
-Tracked evaluation tasks for the Flow agent harness (spec
+Tracked evaluation tasks for the Flow Harness (spec
 `specs/187-agent-evals/spec.md`). The goal is to check the promises in
 `AGENTS.md`, `harness/docs/` and the skills — not just app tests — with
 repeatable tasks, outcome graders, transcripts and pass-rate metrics.

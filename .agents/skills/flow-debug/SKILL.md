@@ -13,7 +13,7 @@ mandatory `flow-review`, the gate and finish.
 1. **Capture the gap.** Record observed versus expected behaviour and the
    exact environment, inputs and steps (fixture, settings, platform, command).
 2. **Reproduce.** Build the smallest reliable failing test, script or
-   existing harness run. If reproduction is impossible, stop and state what
+   existing Flow Harness run. If reproduction is impossible, stop and state what
    evidence is missing instead of guessing a fix.
 3. **Isolate the root cause.** Trace every caller of the failing path and fix
    the root cause once in the shared code where appropriate; do not patch each

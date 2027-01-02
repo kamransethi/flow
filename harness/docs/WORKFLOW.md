@@ -14,7 +14,7 @@
 [Architecture lint](#architecture-lint) ·
 [Agent token budget](#agent-token-budget) ·
 [Branching and worktrees](#branching-and-worktrees) ·
-[FlowIntel and FlowCtrl lane contract](#flowintel-and-flowctrl-lane-contract) ·
+[Flow Intel and Flow Control lane contract](#flow-intel-and-flow-control-lane-contract) ·
 [Commit convention](#commit-convention) ·
 [Spec lifecycle](#spec-lifecycle) ·
 [Architecture Decision Records](#architecture-decision-records) ·
@@ -415,9 +415,9 @@ It writes `spec-review.md` in the owning spec folder with `Spec`, `Verdict`,
 spec-kit spec without `spec-review.md` shows as a non-failing `lint:specs`
 advisory notice and the new-spec checklist includes the step.
 
-## FlowIntel and FlowCtrl lane contract
+## Flow Intel and Flow Control lane contract
 
-**FlowIntel first.** Query the `flowintel` MCP server
+**Flow Intel first.** Query the `flowintel` MCP server
 (`search_capabilities`, `search_docs`, `search_code`) before claiming a Flow
 feature exists, is missing or how it works. Follow the response verdict:
 `found` → answer only from `grade=relevant` hits and cite path, spec and commit;
@@ -427,12 +427,12 @@ item is found. The index is current only when `indexed_develop_sha` equals
 `origin/develop`; treat a stale index as background only. Freshness is advisory
 and never blocks `gate` or `feature:finish`.
 
-**Lane briefs.** Compose a FlowCtrl prompt with
+**Lane briefs.** Compose a Flow Control prompt with
 `npm run lane:brief -- <brief-file>` (or `--out <file>`); it prepends the
 protocol, the lane contract and the current freshness line to the brief.
 `npm run session:start` prints the same advisory freshness line.
 
-**FlowCtrl lanes** work in Flow like any other session:
+**Flow Control lanes** work in Flow like any other session:
 
 - Start from fresh `origin/develop` in a feature worktree
   (`npm run feature:start -- <name>`); never code in the canonical checkout.
@@ -527,7 +527,7 @@ Historic specs whose mockup was lost before tracking use `Mockup: (not retained)
 
 ## Architecture Decision Records
 
-Every ADR — app and agent harness (agent docs, guardrail lints, session state,
+Every ADR — app and Flow Harness (agent docs, guardrail lints, session state,
 the feature lifecycle) — lives in `docs/adr/` with one number sequence, one index
 and one generated catalog (ADR 0019, amended by ADR 0029).
 Read `docs/adr/README.md` or `docs/adr/adr-catalog.tsv` before making structural
@@ -751,7 +751,7 @@ patch/minor/major distinction.
 - Ends with a `Release retrospective` block (what went wrong, how we can
   improve, follow-ups, suggested harness feedback row). The
   `flow-release` skill writes that row under `harness/state/feedback/` and
-  reports it to the owner, like the rest of the harness.
+  reports it to the owner, like the rest of Flow Harness.
 - On a partial failure prints exact retry commands without token values; a
   failed build before commit/tag restores the bumped files.
 - `--dry-run` prints the version, selected identities, VSIX paths, commits
