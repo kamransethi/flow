@@ -18,4 +18,4 @@
 
 ## Planning
 
-- [ ] T000 Dispatch `flow-spec-reviewer` on `spec.md`/`plan.md`/`tasks.md`/`checklist.md` before implementation and record `spec-review.md` (FR-007, AC-007)
+- [x] T000 Dispatch `flow-spec-reviewer` on `spec.md`/`plan.md`/`tasks.md`/`checklist.md` before implementation and record `spec-review.md` (FR-007, AC-007)
