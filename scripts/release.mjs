@@ -20,6 +20,8 @@
  *   --dry-run          validate preflight, print version, commits since the
  *                      last release tag, notes, product IDs and VSIX paths;
  *                      write nothing and publish nothing.
+ *   --skip-openvsx     skip Open VSX token verification, publish and version
+ *                      check for this release (recovery when Open VSX is down).
  *   --product-id <id>  repeatable set of `<publisher>.<name>` identities to
  *                      build and auto-publish in this release (omit for the
  *                      package.json identity). Example legacy ID:
@@ -147,9 +149,11 @@ function git(args) {
   return capture(`git ${args}`);
 }
 
+const rawArgs = process.argv.slice(2);
+const skipOpenvsx = rawArgs.includes('--skip-openvsx');
 let opts;
 try {
-  opts = releasePlan.parseReleaseArgs(process.argv.slice(2));
+  opts = releasePlan.parseReleaseArgs(rawArgs.filter((arg) => arg !== '--skip-openvsx'));
 } catch (err) {
   fail(err.message);
 }
@@ -431,7 +435,7 @@ async function checkListingIdentity(pkg, products) {
     );
   }
   console.log(
-    `✓ Display name "${displayName}" has no conflicts on ${openvsxExtensions ? 'the VS Code Marketplace and Open VSX' : 'the VS Code Marketplace (Open VSX lookup failed)'}.`,
+    `✓ Display name "${displayName}" has no conflicts on ${skipOpenvsx ? 'the VS Code Marketplace (Open VSX skipped)' : openvsxExtensions ? 'the VS Code Marketplace and Open VSX' : 'the VS Code Marketplace (Open VSX lookup failed)'}.`,
   );
 }
 
@@ -447,18 +451,20 @@ function verifyTokens() {
         `VS Code Marketplace token ${product.marketplaceToken.key} failed verification for publisher "${product.publisher}".${detail ? `\n${detail}` : ''}`,
       );
     }
-    try {
-      capture(`npx ovsx verify-pat ${product.publisher}`, {
-        env: { ...process.env, OVSX_PAT: product.openvsxToken.value },
-      });
-    } catch (err) {
-      const detail = tail(`${err.stdout || ''}\n${err.stderr || ''}`);
-      fail(
-        `Open VSX token ${product.openvsxToken.key} failed verification for namespace "${product.publisher}".${detail ? `\n${detail}` : ''}`,
-      );
+    if (!skipOpenvsx) {
+      try {
+        capture(`npx ovsx verify-pat ${product.publisher}`, {
+          env: { ...process.env, OVSX_PAT: product.openvsxToken.value },
+        });
+      } catch (err) {
+        const detail = tail(`${err.stdout || ''}\n${err.stderr || ''}`);
+        fail(
+          `Open VSX token ${product.openvsxToken.key} failed verification for namespace "${product.publisher}".${detail ? `\n${detail}` : ''}`,
+        );
+      }
     }
     console.log(
-      `✓ Registry tokens verified for ${product.id} (${product.marketplaceToken.key}, ${product.openvsxToken.key}).`,
+      `✓ Registry tokens verified for ${product.id} (${product.marketplaceToken.key}${skipOpenvsx ? '; Open VSX skipped' : `, ${product.openvsxToken.key}`}).`,
     );
   }
 }
@@ -545,12 +551,14 @@ for (const product of products) {
       env: process.env,
       filePath: CREDENTIALS_PATH,
     });
-    product.openvsxToken = releaseCredentials.resolveToken({
-      product,
-      registry: 'openvsx',
-      env: process.env,
-      filePath: CREDENTIALS_PATH,
-    });
+    product.openvsxToken = skipOpenvsx
+      ? { key: 'skipped', value: '' }
+      : releaseCredentials.resolveToken({
+          product,
+          registry: 'openvsx',
+          env: process.env,
+          filePath: CREDENTIALS_PATH,
+        });
   } catch (err) {
     fail(err.message);
   }
@@ -765,16 +773,18 @@ for (const item of outputs) {
     retryNote: `load VSCE_PAT from CREDENTIALS.env key ${item.product.marketplaceToken.key}, then run`,
     retryCommand: `npx vsce publish --packagePath "${item.rel}" --skip-duplicate`,
   });
-  steps.push({
-    label: `${item.product.id} → Open VSX`,
-    run: () =>
-      run(`npx ovsx publish --packagePath "${item.abs}" --skip-duplicate`, {
-        stdio: 'inherit',
-        env: { ...process.env, OVSX_PAT: item.product.openvsxToken.value },
-      }),
-    retryNote: `load OVSX_PAT from CREDENTIALS.env key ${item.product.openvsxToken.key}, then run`,
-    retryCommand: `npx ovsx publish --packagePath "${item.rel}" --skip-duplicate`,
-  });
+  if (!skipOpenvsx) {
+    steps.push({
+      label: `${item.product.id} → Open VSX`,
+      run: () =>
+        run(`npx ovsx publish --packagePath "${item.abs}" --skip-duplicate`, {
+          stdio: 'inherit',
+          env: { ...process.env, OVSX_PAT: item.product.openvsxToken.value },
+        }),
+      retryNote: `load OVSX_PAT from CREDENTIALS.env key ${item.product.openvsxToken.key}, then run`,
+      retryCommand: `npx ovsx publish --packagePath "${item.rel}" --skip-duplicate`,
+    });
+  }
 }
 steps.push({
   label: `GitHub Release v${nextVersion}`,
@@ -818,7 +828,9 @@ console.log(
 console.log('\nRegistry verification:');
 for (const item of outputs) {
   const marketplace = await verifyMarketplaceVersion(item.product, nextVersion);
-  const openvsx = await verifyOpenVsxVersion(item.product, nextVersion);
+  const openvsx = skipOpenvsx
+    ? 'skipped (--skip-openvsx)'
+    : await verifyOpenVsxVersion(item.product, nextVersion);
   console.log(
     `  ${item.product.id}: VS Code Marketplace ${marketplace === 'verified' ? `v${nextVersion} live` : marketplace}; Open VSX ${openvsx === 'verified' ? `v${nextVersion} live` : openvsx}`,
   );
@@ -827,7 +839,11 @@ for (const item of outputs) {
       `VS Code Marketplace ${item.product.id}: ${marketplace}; check the listing later (validation can lag the uploaded VSIX and the public page keeps the previous version meanwhile).`,
     );
   }
-  if (openvsx !== 'verified') {
+  if (skipOpenvsx) {
+    followUps.push(
+      `Open VSX ${item.product.id}: skipped with --skip-openvsx; publish "${item.rel}" when Open VSX is back (npx ovsx publish --packagePath "${item.rel}" --skip-duplicate).`,
+    );
+  } else if (openvsx !== 'verified') {
     followUps.push(
       `Open VSX ${item.product.id}: ${openvsx}; check open-vsx.org later (moderation can take a few minutes) and never republish the same version.`,
     );

@@ -125,3 +125,25 @@ describe("release-branch pre-push hook", () => {
     );
   });
 });
+
+describe("release.mjs --skip-openvsx", () => {
+  const source = fs.readFileSync(SCRIPT, "utf8");
+
+  it("accepts the flag without changing the readiness/fast split", () => {
+    expect(source).toContain("--skip-openvsx");
+    expect(source).toContain(
+      "rawArgs.filter((arg) => arg !== '--skip-openvsx')",
+    );
+  });
+
+  it("skips Open VSX token verification, publish and version verification", () => {
+    expect(source).toContain(
+      "if (!skipOpenvsx) {\n      try {\n        capture(`npx ovsx verify-pat",
+    );
+    expect(source).toContain(
+      "if (!skipOpenvsx) {\n    steps.push({\n      label: `${item.product.id} → Open VSX`",
+    );
+    expect(source).toContain("skipOpenvsx\n    ? 'skipped (--skip-openvsx)'");
+    expect(source).toContain("skipped with --skip-openvsx");
+  });
+});
