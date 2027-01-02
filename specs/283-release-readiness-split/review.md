@@ -1,7 +1,7 @@
 # Review: release-readiness-split
 
 - **Base**: 395ddb79933bc0b074f0327c9f959dc5bb4cb7b0 (merge-base with `develop`)
-- **Head**: 3c1d0ae1
+- **Head**: 2a1b747a
 - **Reviewer**: flow-reviewer
 - **Model**: openrouter/~z-ai/glm-flash-latest
 - **Verdict**: pass
@@ -14,7 +14,7 @@
 
 | Severity | Location | Finding | Resolution / disposition |
 | --- | --- | --- | --- |
-| medium | `harness/tests/releaseDryRun.test.ts:137` | FR-002's positive path is untested: no test proves a stamp covering HEAD lets the fast release proceed ("✓ Release readiness stamped … skipping the full test gate") before failing on the first network/credential check. Only the refusal path is covered. | Needed test: in the temp repo, write `.git/flow-release-gate` = HEAD SHA, run `release([])`, assert the stamped message appears before the preflight failure. Deferred: the refusal (safety-critical direction) is covered; the positive path gets exercised at the next real release. |
+| medium — resolved | `harness/tests/releaseDryRun.test.ts:137` | FR-002's positive path was untested: no test proved a stamp covering HEAD lets the fast release proceed ("✓ Release readiness stamped … skipping the full test gate") before failing on the first network/credential check. Only the refusal path was covered. | **Resolved in 2a1b747a**: `harness/tests/releaseDryRun.test.ts:146-156` writes `.git/flow-release-gate` = HEAD SHA in the temp repo and asserts the stamped message appears (and the refusal is absent), proving the fast release passes the stamp check before preflight failure; the refusal test (`:143`) now also asserts the stamped message is absent. |
 | low | `scripts/release.mjs:200-221` | A stamp whose commit covers HEAD still makes `release:ready` re-run `build:release` before the "already stamped" skip; and a stamp written under an older `gate:release` definition keeps covering HEAD when only notes files changed. Both are the stamp mechanism's pre-existing semantics, shared with the pre-push hook; the second is fail-open only when the gate definition changes between releases. | Accept as pre-existing stamp semantics; follow-up if `gate:release` composition ever changes. |
 | low | `scripts/release.mjs:278` | `--ready` with an empty `[Unreleased]` fails with the "nothing to release" message, which reads oddly in the readiness phase. The skill sequence (SKILL.md §1 steps 1–2) drafts notes before step 5's `release:ready`, so ordering is enforced, not broken. | Owner may accept; no change required. |
 | info | `scripts/release.mjs:177` | Non-ASCII paths are quoted by `git diff --name-only` (`core.quotepath`), so they never match the notes set and a stamped HEAD is refused. Fail-closed; no action. | None. |
@@ -29,4 +29,4 @@ None — shell permission was denied for every `npx jest` invocation in this ses
 
 ## Residual risk
 
-Low. Every refusal branch fails closed, the stamp is shared with an unchanged pre-push hook, and no callers outside the diff use the removed `gateOnly` flag; the open risks are the untested positive path (medium finding above) and the unexecuted test files recorded under Tests run.
+Low. Every refusal branch fails closed, the stamp is shared with an unchanged pre-push hook, no callers outside the diff use the removed `gateOnly` flag, and the previously missing positive-path stamp test landed in 2a1b747a (`releaseDryRun.test.ts:146-156`, verified by read); the open risk is the unexecuted test files recorded under Tests run.
