@@ -11,4 +11,4 @@
 
 ## Phase 2: Verification
 
-- [ ] T005 Run focused tests and `npm run gate`; dispatch `flow-spec-reviewer` and `flow-reviewer`; finish the feature and run both release phases (FR-001, FR-002, FR-003, AC-001, AC-002, AC-003)
+- [x] T005 Run focused tests and `npm run gate`; dispatch `flow-spec-reviewer` and `flow-reviewer`; finish the feature and run both release phases (FR-001, FR-002, FR-003, AC-001, AC-002, AC-003)

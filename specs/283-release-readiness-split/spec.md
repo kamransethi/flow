@@ -3,7 +3,7 @@
 **Spec**: `283-release-readiness-split`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
-**Status**: Draft
+**Status**: Implemented (2027-01-02)
 **Workflow**: spec-kit
 **Surfaces**: none (internal, release scripts, `flow-release` skill and workflow docs; no product UI)
 **Default state**: On by default — no feature flag. `npm run release` requires a readiness stamp; `npm run release:ready` writes it.
