@@ -3,7 +3,7 @@
 **Spec**: `283-special-link-registry`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
-**Status**: Draft
+**Status**: Implemented (2027-01-02)
 **Workflow**: spec-kit
 **Surfaces**: none (internal, linked-content format registry and guardrail lints; no product UI)
 **Default state**: On by default — no feature flag. The registry, generated contributions and parity checks apply to every build and validation run.
@@ -109,7 +109,7 @@ Linked-content format support is declared across the diagram registry, webview c
 | `src/shared/syntaxRegistry.ts` | Correct standalone image-syntax guidance and samples |
 | `skills/flow-markdown/SKILL.md`, `.opencode/skills/flow-markdown/SKILL.md` | Regenerated skill blocks/dogfood copies <!-- lint-docs-ignore --> |
 | `src/__tests__/shared/linkedContentRegistry.test.ts`, `src/__tests__/architecture/linkedContentRegistryParity.test.ts` | New registry and renderer/editor parity tests <!-- lint-docs-ignore --> |
-| `src/__tests__/shared/diagramRegistry.test.ts`, `src/__tests__/editor/linkNavigation.test.ts`, `src/__tests__/features/flow/graphFileTypes.test.ts`, `src/__tests__/services/markdownSyntax/syntaxRegistry.test.ts`, `src/__tests__/services/markdownSyntax/flowMarkdownSkill.test.ts`, `src/__tests__/integration/linkImageRules.test.ts` | Extend existing registry, routing and guidance assertions |
+| `src/__tests__/editor/linkNavigation.test.ts`, `src/__tests__/features/flow/graphFileTypes.test.ts`, `src/__tests__/services/markdownSyntax/syntaxRegistry.test.ts`, `src/__tests__/services/markdownSyntax/flowMarkdownSkill.test.ts` | Extend existing routing and guidance assertions; existing `diagramRegistry.test.ts` and `linkImageRules.test.ts` pass unchanged |
 | `docs/adr/0021-registry-driven-diagram-formats.md`, new `docs/adr/0043-linked-content-format-registry.md`, `docs/adr/README.md`, `docs/adr/adr-catalog.tsv` | New/amended ADR and regenerated catalog <!-- lint-docs-ignore --> |
 | `AGENTS.md`, `harness/docs/ABSTRACTIONS.md`, `harness/docs/WORKFLOW.md` | Registry ownership, write-scope and command guidance |
 | `specs/283-special-link-registry/*`, `.specify/assessments/special-link-registry/*` | Spec artifacts, assessment record, reviews and cost row |

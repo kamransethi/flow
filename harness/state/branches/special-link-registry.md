@@ -8,4 +8,5 @@
 - Out of scope: wikilinks/embeds, Markdown note links, images, URL schemes, frontmatter hints, `linkGuardian`, renderer/handler code in JSON, speculative capability fields, new formats/UI; unrelated drift recorded in research as follow-ups (image extension lists, `.openflow.json` indexer suffix, default-filename index, `EMPTY_ICON`/export special cases).
 - Focused checks on the spec commit: `npm run lint:specs` (101 specs OK), `npm run lint:docs` (631 files OK).
 - Advisory `flow-spec-reviewer` wrote `specs/283-special-link-registry/spec-review.md` itself: verdict **pass** at `b7184eeb`, with one Low (PDF `#page` wording) and one Info (collision wording) fixed after review; the spec-review harness/commands were verified read-only only.
-- Next: get owner plan approval, then implement T001–T008 in this worktree; `flow-reviewer` is mandatory when `src/shared/` changes land.
+- Owner approved shipping spec 283; implementation committed at `dfce0a61` (T001–T006), verified with focused Jest, harness tests, `lint:all` and spec 215 Playwright acceptance. `flow-reviewer` pass at `dfce0a61` recorded in `specs/283-special-link-registry/review.md`.
+- Next: run `npm run gate` on final HEAD, then `npm run feature:finish` and leave the worktree.
