@@ -1,6 +1,6 @@
 # Review: release-readiness-split
 
-- **Base**: 395ddb79933bc0b074f0327c9f959dc5bb4cb7b0 (merge-base with `develop`)
+- **Base**: 395ddb79933bc0b074f0327c9f959dc5bb4cb7b0
 - **Head**: 2a1b747a
 - **Reviewer**: flow-reviewer
 - **Model**: openrouter/~z-ai/glm-flash-latest
