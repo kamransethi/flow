@@ -4,7 +4,19 @@
 
 ## [Unreleased](https://github.com/kamransethi/Flow/compare/v2026.12.3101...HEAD)
 
-_Nothing yet._
+### Added
+
+- One unified diagram experience: a single registry now drives every diagram and drawing type. Inline fences and linked `.mmd`, `.ofk`, `.d2`, `.dot` and `.gv` files open in one shared text-diagram workbench with a live preview, pan/zoom/minimap, source pane, problems and explicit **Save/Apply**; inline **Apply to note** writes only the fence body in the note from the extension host (conflict stop, one undo step, opener and alias preserved), and linked text files save directly with a revision-conflict check. Card headers now show the diagram type plus an `Inline` chip or linked filename, existing inline canvas blocks show `Inline (legacy)` with **Move to file**, new canvas inserts create linked files, Excalidraw and OpenFlowKit canvas editors get a shared top-bar **Save** with dirty/saved state, and `.drawio.svg` opens in the Draw.io Integration extension. Missing CLI tools show the tool name, install page and **Check again**; export/print and the diagram agent tools read capabilities from the same registry (spec 276).
+
+### Changed
+
+- The shared text-diagram workbench now keeps **Save/Apply**, **Edit in IDE** and **Copy SVG** in the top toolbar with the dirty/saved/conflict status in a header pill instead of a bottom save bar; mouse-wheel zooms the preview at the pointer and remembers the zoom per panel (Fit resets it), the source pane folds from the toolbar and resizes with a draggable or keyboard divider, **Edit in IDE** replaces **Open source in VS Code** and collapses the source pane (guarding unsaved inline edits with Save/Revert/Cancel), diagnostics jump to and select the source line, save conflicts offer **Reload from disk/note**, empty source shows a neutral placeholder, and Save/Edit in IDE carry shortcut and action tooltips (spec 277).
+- Diagram save treatment: BPMN, DMN and Form file editors now show a **Save** button and `Saved`/`Unsaved` header status, save the latest XML or JSON with Cmd/Ctrl+S, and keep the edits with a Retry error if writing fails; block editors show `Unsaved` only when dirty and keep **Cancel** and **Apply to note**. Excalidraw and OpenFlowKit canvas use the same save status and shortcut vocabulary, with OpenFlowKit showing `Saved`/`Unsaved`/`Saving…`/`Save failed` and reporting the failure reason, and the shared text-diagram workbench reuses the same status labels (spec 281).
+- Development harness: review artifacts (`review.md` and `spec-review.md`) and the pinned reviewer model are checked in the gate and session preflight, both reviewer agents check for stale tests and use host-portable shell guidance, and new specs show an advisory spec-review notice until `spec-review.md` is recorded (specs 279, 282).
+
+### Fixed
+
+- Drawing and BPMN/DMN/Form block editors open full width in the active column instead of beside the note, and **Apply to note** writes the fence directly from the extension host so it still works when the note tab is hidden; a changed, missing or ambiguous block keeps the panel open with an error and writes nothing, failed edits keep the edits open, and linked external diagram cards open their Flow file editor (spec 275).
 
 ---
 
