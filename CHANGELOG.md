@@ -4,7 +4,20 @@
 
 ## [Unreleased](https://github.com/kamransethi/Flow/compare/v2026.12.3101...HEAD)
 
-_Nothing yet._
+### Added
+
+- One unified diagram experience: a single registry now drives every diagram and drawing type (Mermaid, D2, Graphviz DOT, PlantUML, Vega-Lite, Draw.io, OpenFlowKit canvas, Excalidraw, BPMN, DMN, Form). Double-click a text diagram to open one in-tab workbench with a live preview and source pane; quick edits save in place (inline fence or linked file) or open side by side in VS Code's text editor. Double-click a canvas type to open its full canvas editor with a shared top bar **Save**; canvas types stay external, and existing inline canvas fences stay readable with a legacy cue and **Move to file**. Diagram cards show type and inline/file cues, and the same registry drives export and agent tools.
+- The shared text-diagram workbench now keeps **Save/Apply**, **Edit in IDE**, **Copy SVG** and zoom in the top toolbar, with a foldable/resizable source pane (visible by default), wheel zoom, clickable diagnostics, conflict reload, empty state, persisted zoom and shortcut tooltips.
+- Every Flow-owned diagram and drawing editor — BPMN, DMN, Form, Excalidraw, OpenFlowKit canvas and the text-diagram workbench — uses the same save treatment: file editors show **Save** with Saved/Unsaved status, inline/block editors show **Apply to note**, and Cmd/Ctrl+S runs the same explicit save path with a visible save error.
+
+### Changed
+
+- Flow's linked-content formats (spreadsheet, Office, PDF, HTML) now share one declared registry with diagram formats, so renderers, host editors, graph routing and the bundled agent skill stay in sync; standalone linked-file embeds use the documented `![label](path)` syntax.
+
+### Fixed
+
+- **Apply to note** from drawing, spreadsheet, BPMN/DMN/Form and other diagram panels now writes the note or linked file directly from the extension host, so it works even when the note webview is no longer open; failed or conflicting applies keep the panel open with a visible error status. External diagram links open their Flow file editor and inline diagram panels open full-width in the active column instead of side-by-side.
+- Converting a Mermaid diagram to a drawing works end to end again, and modeler, Excalidraw and OpenFlowKit canvas saves report errors consistently instead of failing silently.
 
 ---
 
