@@ -1,6 +1,6 @@
 # Feature Specification: release-readiness-split
 
-**Spec**: `283-release-readiness-split`
+**Spec**: `284-release-readiness-split`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
 **Status**: Implemented (2027-01-02)

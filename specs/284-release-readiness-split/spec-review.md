@@ -1,6 +1,6 @@
-# Spec review: 283-release-readiness-split
+# Spec review: 284-release-readiness-split
 
-- **Spec**: specs/283-release-readiness-split
+- **Spec**: specs/284-release-readiness-split
 - **Verdict**: pass
 - **Reviewer**: flow-spec-reviewer
 - **Model**: openrouter/~z-ai/glm-flash-latest

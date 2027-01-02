@@ -8,7 +8,7 @@
 
 ## Scope
 
-`git diff develop...HEAD` at 3c1d0ae1: `scripts/release.mjs`, `scripts/lib/releasePlan.js`, `package.json` (`release:ready`), `.agents/skills/flow-release/SKILL.md`, `harness/docs/WORKFLOW.md`, `harness/githooks/pre-push`, tests (`releasePlan.test.ts`, `releaseDryRun.test.ts`, `releaseScript.test.ts`) and the spec artifacts under `specs/283-release-readiness-split/`. Files inspected: the full diff plus `scripts/release.mjs` and `harness/githooks/pre-push` in full, with grep sweeps for `gateOnly` / `runGate` / `--gate-only` across `*.ts/js/mjs/md`.
+`git diff develop...HEAD` at 3c1d0ae1: `scripts/release.mjs`, `scripts/lib/releasePlan.js`, `package.json` (`release:ready`), `.agents/skills/flow-release/SKILL.md`, `harness/docs/WORKFLOW.md`, `harness/githooks/pre-push`, tests (`releasePlan.test.ts`, `releaseDryRun.test.ts`, `releaseScript.test.ts`) and the spec artifacts under `specs/284-release-readiness-split/`. Files inspected: the full diff plus `scripts/release.mjs` and `harness/githooks/pre-push` in full, with grep sweeps for `gateOnly` / `runGate` / `--gate-only` across `*.ts/js/mjs/md`.
 
 ## Findings
 
