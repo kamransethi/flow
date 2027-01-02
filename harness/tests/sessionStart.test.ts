@@ -35,6 +35,7 @@ const lib = createRequire(__filename)(
     scriptNames?: string[];
     sync?: { ahead: number; behind: number; dirty: number } | null;
     reviewerModelStatus?: string | null;
+    flowintelStatus?: string | null;
   }): string;
 };
 
@@ -112,6 +113,31 @@ describe("session start", () => {
         "REVIEWER MODEL WARNING: unavailable: openrouter/~z-ai/glm-flash-latest. Run npm run check:review-model and fix the provider/model before dispatching a reviewer.",
     });
     expect(text).toContain("REVIEWER MODEL WARNING: unavailable:");
+  });
+
+  it("shows one advisory FlowIntel freshness line when provided (spec 283)", () => {
+    const base = {
+      branch: "feat/x",
+      worktree: "/r",
+      state: "# State\n",
+      branchNotes: null,
+      plan: [],
+    };
+    const fresh = lib.buildSessionContext({
+      ...base,
+      flowintelStatus: "FlowIntel: index abc matches origin/develop (fresh).",
+    });
+    expect(fresh).toContain(
+      "FlowIntel: index abc matches origin/develop (fresh).",
+    );
+    const stale = lib.buildSessionContext({
+      ...base,
+      flowintelStatus:
+        "FLOWINTEL WARNING: index old differs from origin/develop new (stale); query FlowIntel for background only and verify code facts in the repo.",
+    });
+    expect(stale).toContain("FLOWINTEL WARNING: index old differs");
+    const none = lib.buildSessionContext(base);
+    expect(none).not.toContain("FlowIntel:");
   });
 
   it("reports the finished worktrees it removed at session start", () => {
@@ -334,6 +360,7 @@ describe("session start", () => {
     );
     const env = {
       ...process.env,
+      FLOWINTEL_HEALTH_URL: "http://127.0.0.1:1/health",
       GIT_AUTHOR_NAME: "t",
       GIT_AUTHOR_EMAIL: "t@example.test",
       GIT_COMMITTER_NAME: "t",
@@ -353,6 +380,7 @@ describe("session start", () => {
         env,
       });
       expect(r.status).toBe(0);
+      expect(r.stdout).toContain("FlowIntel: index status unknown");
       expect(fs.statSync(path.join(root, "tmp")).isDirectory()).toBe(true);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

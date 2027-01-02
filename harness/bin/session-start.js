@@ -24,6 +24,7 @@ const {
   checkReviewerModels,
   formatReviewerModelStatus,
 } = require("../lib/reviewerModel");
+const { fetchFlowintelHealth, formatSessionLine } = require("../lib/laneBrief");
 
 function readOrNull(file) {
   try {
@@ -121,7 +122,7 @@ function syncState(worktree) {
   }
 }
 
-function context() {
+async function context() {
   const worktree = git(process.cwd(), ["rev-parse", "--show-toplevel"]);
   const branch = git(worktree, ["branch", "--show-current"]) || "(detached)";
   // Heal worktrees created before tmp/ was scaffolded (spec 209); best-effort
@@ -163,11 +164,32 @@ function context() {
   } catch {
     // Best-effort: session start still prints the rest of the state.
   }
+  const sync = syncState(worktree);
+  let flowintelStatus = null;
+  try {
+    let originSha = null;
+    try {
+      originSha = git(worktree, [
+        "rev-parse",
+        "--verify",
+        "origin/develop",
+      ]).trim();
+    } catch {
+      // No origin/develop yet: the line reports unknown freshness.
+    }
+    flowintelStatus = formatSessionLine({
+      health: await fetchFlowintelHealth(),
+      originSha,
+    });
+  } catch {
+    // Best-effort: advisory freshness never blocks session start.
+  }
   return buildSessionContext({
     branch,
     worktree,
-    sync: syncState(worktree),
+    sync,
     reviewerModelStatus,
+    flowintelStatus,
     state: readOrNull(path.join(worktree, "harness", "state", "STATE.md")),
     branchNotes: readOrNull(
       path.join(
@@ -196,11 +218,14 @@ function scriptNames(worktree) {
   }
 }
 
-let text;
-try {
-  text = context();
-} catch (err) {
-  text = `# Flow session state (harness/bin/session-start.js)\n\nCould not read the state: ${err.message}\n`;
+async function main() {
+  let text;
+  try {
+    text = await context();
+  } catch (err) {
+    text = `# Flow session state (harness/bin/session-start.js)\n\nCould not read the state: ${err.message}\n`;
+  }
+  process.stdout.write(text);
 }
 
-process.stdout.write(text);
+main();

@@ -14,6 +14,7 @@
 [Architecture lint](#architecture-lint) ·
 [Agent token budget](#agent-token-budget) ·
 [Branching and worktrees](#branching-and-worktrees) ·
+[FlowIntel and FlowCtrl lane contract](#flowintel-and-flowctrl-lane-contract) ·
 [Commit convention](#commit-convention) ·
 [Spec lifecycle](#spec-lifecycle) ·
 [Architecture Decision Records](#architecture-decision-records) ·
@@ -413,6 +414,34 @@ It writes `spec-review.md` in the owning spec folder with `Spec`, `Verdict`,
 `Reviewer`, `Model` and findings. Its verdict is not gate-blocking; a
 spec-kit spec without `spec-review.md` shows as a non-failing `lint:specs`
 advisory notice and the new-spec checklist includes the step.
+
+## FlowIntel and FlowCtrl lane contract
+
+**FlowIntel first.** Query the `flowintel` MCP server
+(`search_capabilities`, `search_docs`, `search_code`) before claiming a Flow
+feature exists, is missing or how it works. Follow the response verdict:
+`found` → answer only from `grade=relevant` hits and cite path, spec and commit;
+`weak` → unconfirmed, verify in code or docs; `not_found` → abstain, search the
+repo, and record a documentation/registry gap plus a golden question when the
+item is found. The index is current only when `indexed_develop_sha` equals
+`origin/develop`; treat a stale index as background only. Freshness is advisory
+and never blocks `gate` or `feature:finish`.
+
+**Lane briefs.** Compose a FlowCtrl prompt with
+`npm run lane:brief -- <brief-file>` (or `--out <file>`); it prepends the
+protocol, the lane contract and the current freshness line to the brief.
+`npm run session:start` prints the same advisory freshness line.
+
+**FlowCtrl lanes** work in Flow like any other session:
+
+- Start from fresh `origin/develop` in a feature worktree
+  (`npm run feature:start -- <name>`); never code in the canonical checkout.
+- Create or follow the owning spec (`npm run spec:new`), write tests first, run
+  `flow-review` for mandatory paths, `npm run gate`, then
+  `npm run feature:finish`.
+- Write the handoff and feedback fragments before the final commit, and record
+  unresolved owner questions or escalations in the handoff instead of deciding
+  them.
 
 ## Commit convention
 

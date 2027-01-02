@@ -7,6 +7,7 @@ what is actually enforced, and how to check its health.
 **Sections:**
 [The software factory](#the-software-factory) ·
 [The two layers](#the-two-layers) ·
+[FlowIntel and FlowCtrl](#flowintel-and-flowctrl) ·
 [The lifecycle](#the-lifecycle) ·
 [Skills and routing](#skills-and-routing) ·
 [Mechanically enforced vs instructional](#mechanically-enforced-vs-instructional) ·
@@ -81,6 +82,18 @@ The practical rule: a skill cannot prove that a review happened or that
 debugging came before a fix. The harness records what can be checked, and the
 skills tell the agent how to behave in between.
 
+## FlowIntel and FlowCtrl
+
+Before claiming a Flow feature exists, is missing or how it works, query the
+`flowintel` MCP server (`search_capabilities`, `search_docs`, `search_code`),
+obey its `found`/`weak`/`not_found` verdicts, and cite path/spec/indexed SHA.
+An index whose `indexed_develop_sha` differs from `origin/develop` is stale:
+verify in the repo instead. `session:start` prints an advisory freshness line,
+and `npm run lane:brief -- <brief-file>` composes a FlowCtrl lane brief with
+the protocol, the lane contract and the freshness line. Both are advisory and
+never block `gate` or `feature:finish`. Full contract:
+`WORKFLOW.md § FlowIntel and FlowCtrl lane contract`.
+
 ## The lifecycle
 
 1. **Start the session.** `npm run session:start` prints
@@ -89,8 +102,9 @@ skills tell the agent how to behave in between.
    across rows, flagged as graduation candidates), then removes finished
    worktrees from earlier sessions.
 2. **Understand before planning.** `flow-build` reads the relevant code and
-   docs, asks only decision-changing questions, and states the goal, scope,
-   assumptions, exclusions and paraphrase. For a non-trivial feature or
+   docs, queries FlowIntel first (`found`/`weak`/`not_found`, see § FlowIntel
+   and FlowCtrl), asks only decision-changing questions, and states the goal,
+   scope, assumptions, exclusions and paraphrase. For a non-trivial feature or
    ambiguous idea, `flow-assess` first runs GitHub Spec Kit's upstream
    `assess` stages (with bounded DeepSeek prototypes when useful) and stops on
    `kill` or `needs-clarification`; only a `go` proceeds to spec writing.
