@@ -27,10 +27,10 @@ const BUNDLE_BUDGETS = {
   "side-bundles/ofk-engine.js": 2808832, // 2552651 measured 2026-12-22 (spec 168, ADR 0020)
   "side-bundles/ofk-data": 11332608, // 10301834 bytes of copied package data/ (icon art, grammar)
   "ofk-canvas": 18392064, // 16719293 measured 2026-12-22 (OpenFlowKit airgapped canvas)
-  "ofk-file-editor.js": 189440, // 171540 measured 2026-12-30 (spec 260 shared viewer shell; +10% KiB headroom)
-  "ofk-file-editor.css": 4096, // 3331 measured 2026-12-30 (spec 260 shared viewer shell CSS)
-  "cli-diagram-panel.js": 194560, // 176065 measured 2026-12-30 (spec 260 shared viewer shell; +10% KiB headroom)
-  "cli-diagram-panel.css": 3072, // 2368 measured 2026-12-30
+  "ofk-file-editor.js": 248832, // 225744 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment; +10% KiB headroom)
+  "ofk-file-editor.css": 9216, // 8263 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment CSS)
+  "cli-diagram-panel.js": 248832, // 225667 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment; +10% KiB headroom)
+  "cli-diagram-panel.css": 8192, // 7300 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment CSS)
   "graph.js": 1007616, // 915192 measured 2026-12-28 (spec 221 Canvas2D engine split; baseline 975774)
   "graph-engine.js": 90112, // 81473 measured 2026-12-28 (spec 221 lazy d3-force Canvas2D engine)
   "graph.css": 233472, // 211804 measured 2026-12-28 (spec 221 Canvas2D shell)
@@ -42,8 +42,8 @@ const BUNDLE_BUDGETS = {
   "pdf-panel.css": 141312, // 127923 measured 2026-12-22
   "office-panel.js": 4097024, // 3724018 measured 2026-12-22
   "office-panel.css": 9216, // 7805 measured 2026-12-30 (spec 260 shared primary token)
-  "diagram-viewer.js": 197632, // 180011 measured 2026-12-30 (spec 260 primary actions; spec 249 toolbar header items)
-  "diagram-viewer.css": 4096, // 3257 measured 2026-12-24 (viewer scrollbars and Edit source pane; spec 215)
+  "diagram-viewer.js": 249856, // 226435 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment)
+  "diagram-viewer.css": 8192, // 7300 measured 2027-01-02 (specs 276/277/281 unified diagram workbench and save treatment CSS)
   "html-outline-panel.js": 440320, // 400127 measured 2026-12-22
   "html-outline-panel.css": 10240, // 9094 measured 2026-12-22
   "skills-panel.js": 575488, // 522736 measured 2026-12-22
