@@ -3,7 +3,7 @@
 **Spec**: `283-intel-ctrl-harness`
 **Mockup**: `(manual)`
 **Created**: 2027-01-02
-**Status**: Draft
+**Status**: In progress
 **Workflow**: spec-kit
 **Surfaces**: none (internal, harness guidance, helper script and docs only; no product UI)
 **Default state**: Advisory only, on by default with no feature flag: `npm run session:start` prints a FlowIntel freshness line and `npm run lane:brief` emits the protocol preamble; neither blocks the gate or finish.
@@ -29,7 +29,7 @@
 - **Scope**: Flow repo only — a rule in `AGENTS.md` and `harness/HARNESS.md`; `npm run lane:brief` (`harness/lib/laneBrief.js`, `harness/bin/lane-brief.js`) composing briefs with the protocol, lane contract and freshness; an advisory freshness line in `session:start`; a `FlowIntel and FlowCtrl lane contract` section in `harness/docs/WORKFLOW.md` with section index and `harness/README.md` map entry; harness Jest tests.
 - **Assumptions / exclusions**: FlowIntel health is read from `/health` with a short best-effort timeout and is advisory only (never blocks gate/finish); the FlowIntel MCP endpoint stays `http://100.66.153.127:8766` with `FLOWINTEL_HEALTH_URL` override; registry, finish-time hook, golden-gate fix, `/srv/flowctl` and `flow-ops-private` edits are out of scope; `wave:next`/FlowCtrl queue unification is out of scope.
 - **Confirmed paraphrase**: owner approved Option A from `.specify/assessments/intel-ctrl-harness/` on 2027-01-02, then answered: Flow-repo-only edits with ops wiring as a follow-up, and defer capability-registry landing in favour of advisory signals only; plan approved the same day.
-- **Assessment**: `.specify/assessments/intel-ctrl-harness/{intake,research,problem,concept,decision}.md`.
+- **Assessment**: `.specify/assessments/intel-ctrl-harness/` (intake, research, problem, concept, decision).
 
 ## Approaches considered
 
@@ -88,13 +88,13 @@ Flow's harness, FlowIntel and FlowCtrl share no contract. The standing rule "Lan
 
 ## Files
 
-| File | Role |
-| --- | --- |
-| `AGENTS.md`, `harness/HARNESS.md` | FlowIntel/FlowCtrl rule and lifecycle note |
-| `harness/lib/laneBrief.js`, `harness/bin/lane-brief.js` | Protocol/lane-contract preamble and freshness helper |
-| `harness/bin/session-start.js`, `harness/lib/sessionState.js` | Advisory FlowIntel freshness line |
-| `harness/docs/WORKFLOW.md`, `harness/README.md` | Lane contract section, section index and map entry |
-| `package.json` | `lane:brief` script |
-| `harness/tests/laneBrief.test.ts`, `factorySkills.test.ts`, `sessionStart.test.ts` | Focused harness tests |
-| `.specify/assessments/intel-ctrl-harness/*` | Pre-spec assessment record |
-| `specs/283-intel-ctrl-harness/*` | Spec, plan, tasks, checklist, review artifact |
+| File                                                                               | Role                                                 |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `AGENTS.md`, `harness/HARNESS.md`                                                  | FlowIntel/FlowCtrl rule and lifecycle note           |
+| `harness/lib/laneBrief.js`, `harness/bin/lane-brief.js`                            | Protocol/lane-contract preamble and freshness helper |
+| `harness/bin/session-start.js`, `harness/lib/sessionState.js`                      | Advisory FlowIntel freshness line                    |
+| `harness/docs/WORKFLOW.md`, `harness/README.md`                                    | Lane contract section, section index and map entry   |
+| `package.json`                                                                     | `lane:brief` script                                  |
+| `harness/tests/laneBrief.test.ts`, `factorySkills.test.ts`, `sessionStart.test.ts` | Focused harness tests                                |
+| `.specify/assessments/intel-ctrl-harness/`                                         | Pre-spec assessment record                           |
+| `specs/283-intel-ctrl-harness/*`                                                   | Spec, plan, tasks, checklist, review artifact        |

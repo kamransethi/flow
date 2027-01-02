@@ -2999,6 +2999,7 @@
     "wave:next": "node harness/bin/chain-next.js",
     "wave:finish": "node harness/bin/wave-finish.js",
     "session:start": "node harness/bin/session-start.js",
+    "lane:brief": "node harness/bin/lane-brief.js",
     "precommit:fast": "npm run lint:all",
     "gate:release": "node scripts/run-release-gate.js",
     "validate": "npm run lint:all && npm run test && npm run lint:health && npm run build:debug",

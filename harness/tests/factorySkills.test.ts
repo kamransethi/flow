@@ -383,4 +383,20 @@ describe("factory skill contracts", () => {
     expect(agents).toMatch(/src\/shared\//);
     expect(agents).toMatch(/harness\//);
   });
+
+  it("carries the FlowIntel protocol and FlowCtrl lane rule in AGENTS.md and HARNESS.md (spec 283)", () => {
+    const harness = read("harness", "HARNESS.md");
+    for (const text of [agents, harness]) {
+      expect(text).toMatch(/flowintel/i);
+      expect(text).toMatch(/search_capabilities/);
+      expect(text).toContain("indexed_develop_sha");
+      expect(text).toMatch(/origin\/develop/);
+      expect(text).toContain("not_found");
+    }
+    expect(agents).toContain("npm run lane:brief");
+    expect(agents).toContain(
+      "WORKFLOW.md § FlowIntel and FlowCtrl lane contract",
+    );
+    expect(harness).toContain("npm run lane:brief");
+  });
 });
