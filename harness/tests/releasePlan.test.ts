@@ -14,9 +14,10 @@ const plan = createRequire(__filename)(
 ) as {
   parseReleaseArgs(args: string[]): {
     dryRun: boolean;
-    gateOnly: boolean;
+    ready: boolean;
     productIds: string[];
   };
+  uncoveredReadinessFiles(changedFiles: string[]): string[];
   packageProductId(pkg: { publisher: string; name: string }): string;
   selectProducts(
     rawIds: string[],
@@ -43,12 +44,12 @@ describe("parseReleaseArgs", () => {
   it("defaults to a live release of the package identity", () => {
     expect(plan.parseReleaseArgs([])).toEqual({
       dryRun: false,
-      gateOnly: false,
+      ready: false,
       productIds: [],
     });
   });
 
-  it("parses dry-run, gate-only and repeatable product ids", () => {
+  it("parses dry-run, readiness and repeatable product ids", () => {
     expect(
       plan.parseReleaseArgs([
         "--dry-run",
@@ -58,15 +59,20 @@ describe("parseReleaseArgs", () => {
       ]),
     ).toEqual({
       dryRun: true,
-      gateOnly: false,
+      ready: false,
       productIds: [
         "kamransethi.gpt-ai-markdown-editor",
         "legacy-publisher.gpt-ai-markdown-editor",
       ],
     });
+    expect(plan.parseReleaseArgs(["--ready"])).toEqual({
+      dryRun: false,
+      ready: true,
+      productIds: [],
+    });
     expect(plan.parseReleaseArgs(["--gate-only"])).toEqual({
       dryRun: false,
-      gateOnly: true,
+      ready: true,
       productIds: [],
     });
     expect(() => plan.parseReleaseArgs(["--no-github-release"])).toThrow(
@@ -82,6 +88,25 @@ describe("parseReleaseArgs", () => {
       /needs a value/,
     );
     expect(() => plan.parseReleaseArgs(["--nope"])).toThrow(/Unknown argument/);
+  });
+});
+
+describe("uncoveredReadinessFiles", () => {
+  it("ignores only the release notes/version files a release cut touches", () => {
+    expect(
+      plan.uncoveredReadinessFiles([
+        "CHANGELOG.md",
+        "package.json",
+        "package-lock.json",
+      ]),
+    ).toEqual([]);
+    expect(
+      plan.uncoveredReadinessFiles([
+        "CHANGELOG.md",
+        "src/extension.ts",
+        "scripts/release.mjs",
+      ]),
+    ).toEqual(["src/extension.ts", "scripts/release.mjs"]);
   });
 });
 

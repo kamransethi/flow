@@ -3010,6 +3010,7 @@
     "docs:screenshots": "node scripts/docs-screenshots/capture.js",
     "docs:deploy": "node scripts/deploy-docs.mjs",
     "release": "node scripts/release.mjs",
+    "release:ready": "node scripts/release.mjs --ready",
     "test:e2e": "playwright test --config playwright.e2e.config.ts",
     "test:e2e:smoke": "playwright test --config playwright.e2e.config.ts --grep @smoke",
     "test:e2e:record": "playwright test --config playwright.e2e.config.ts",

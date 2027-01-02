@@ -44,16 +44,32 @@ describe("release.mjs", () => {
     }
   });
 
-  it("fails on cheap checks before the long test gate, and writes nothing before it", () => {
+  it("splits readiness (full gate + stamp) from the fast release path", () => {
     const source = fs.readFileSync(SCRIPT, "utf8");
-    const gate = source.indexOf("\nrunGate();");
-    expect(gate).toBeGreaterThan(
-      source.indexOf("readUnreleased(changelogBefore)"),
+    expect(source).toContain("npm run release:ready");
+    expect(source).toContain("runReadiness()");
+    expect(source).toContain("requireReadinessStamp()");
+    // The fast path refuses an unstamped HEAD before fetching/tokens/docs build.
+    expect(source).toContain(
+      "if (!opts.dryRun && !opts.ready) requireReadinessStamp();",
     );
-    expect(gate).toBeGreaterThan(source.indexOf("process.exit(0)")); // dry run exits first
-    expect(gate).toBeGreaterThan(source.indexOf("gh auth status"));
-    expect(gate).toBeLessThan(
-      source.indexOf("fs.writeFileSync(packageJsonPath"),
+    const stampCheck = source.indexOf(
+      "if (!opts.dryRun && !opts.ready) requireReadinessStamp();",
+    );
+    expect(stampCheck).toBeLessThan(source.indexOf("git fetch origin --tags"));
+    expect(stampCheck).toBeLessThan(
+      source.indexOf("releaseCredentials.resolveToken"),
+    );
+    expect(stampCheck).toBeLessThan(source.indexOf("checkDocs()"));
+    // Full gate runs only inside readiness and writes the stamp after passing.
+    expect(source).not.toContain("\nrunGate();");
+    const gate = source.indexOf("run('npm run gate:release'");
+    const stamp = source.indexOf("fs.writeFileSync(readinessStampPath()");
+    expect(gate).toBeGreaterThan(-1);
+    expect(stamp).toBeGreaterThan(gate);
+    expect(source.indexOf("npm run build:release")).toBeGreaterThan(-1);
+    expect(source.indexOf("fs.writeFileSync(packageJsonPath")).toBeGreaterThan(
+      source.indexOf("if (opts.ready)"),
     );
   });
 

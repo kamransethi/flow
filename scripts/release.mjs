@@ -12,12 +12,14 @@
  * — see scripts/lib/dateVersion.mjs.
  *
  * Usage:
- *   npm run release [-- [--dry-run | --gate-only] [--product-id <publisher>.<name>]...]
+ *   npm run release:ready [-- [--ready] [--product-id <publisher>.<name>]...]
+ *   npm run release [-- [--dry-run] [--product-id <publisher>.<name>]...]
  *
+ *   --ready            release readiness: run preflight, verify the release
+ *                      build and the full release gate, then stamp this commit.
  *   --dry-run          validate preflight, print version, commits since the
  *                      last release tag, notes, product IDs and VSIX paths;
  *                      write nothing and publish nothing.
- *   --gate-only        run the release gate and stamp this commit.
  *   --product-id <id>  repeatable set of `<publisher>.<name>` identities to
  *                      build and auto-publish in this release (omit for the
  *                      package.json identity). Example legacy ID:
@@ -152,35 +154,71 @@ try {
   fail(err.message);
 }
 
-const NOTES_ONLY = new Set(['CHANGELOG.md', 'package.json', 'package-lock.json']);
+function readinessStampPath() {
+  return path.resolve(ROOT, git('rev-parse --git-path flow-release-gate'));
+}
 
-function runGate() {
+/** The readiness stamp covers HEAD when only release notes/version files differ. */
+function readinessStatus() {
+  const stampPath = readinessStampPath();
+  if (!fs.existsSync(stampPath)) {
+    return { ok: false, reason: 'no readiness stamp for this clone' };
+  }
+  const stamped = fs.readFileSync(stampPath, 'utf8').trim();
   const headSha = git('rev-parse HEAD');
-  const stampPath = path.resolve(ROOT, git('rev-parse --git-path flow-release-gate'));
-  if (fs.existsSync(stampPath)) {
-    const stamped = fs.readFileSync(stampPath, 'utf8').trim();
-    let changed = null;
-    try {
-      changed = git(`diff --name-only ${stamped} ${headSha}`)
-        .split(/\r?\n/)
-        .filter(Boolean);
-    } catch {
-      // stamp commit unknown to this clone: run the gate
-    }
-    if (changed && changed.every((file) => NOTES_ONLY.has(file))) {
-      console.log(
-        `Gate already passed at ${stamped.slice(0, 8)}; only notes/version files differ — skipping.`,
-      );
-      return;
-    }
+  let changed;
+  try {
+    changed = git(`diff --name-only ${stamped} ${headSha}`)
+      .split(/\r?\n/)
+      .filter(Boolean);
+  } catch {
+    return { ok: false, reason: `stamp commit ${stamped.slice(0, 8)} is unknown` };
+  }
+  const uncovered = releasePlan.uncoveredReadinessFiles(changed);
+  if (uncovered.length > 0) {
+    return {
+      ok: false,
+      reason: `HEAD differs from ${stamped.slice(0, 8)} in ${uncovered.join(', ')}`,
+    };
+  }
+  return { ok: true, stamped };
+}
+
+function requireReadinessStamp() {
+  const status = readinessStatus();
+  if (!status.ok) {
+    fail(
+      `Release readiness is not stamped for this HEAD (${status.reason}).\n` +
+        'Run "npm run release:ready" first, fix any failures, then retry the release.',
+    );
+  }
+  console.log(
+    `✓ Release readiness stamped at ${status.stamped.slice(0, 8)}; skipping the full test gate.`,
+  );
+}
+
+function runReadiness() {
+  console.log('\nVerifying the release build (bundles, budgets, round-trip)...');
+  try {
+    run('npm run build:release', { stdio: 'inherit', env: releaseEnv });
+  } catch {
+    fail('Release build verification failed. Fix it and re-run "npm run release:ready".');
+  }
+  const status = readinessStatus();
+  if (status.ok) {
+    console.log(
+      `✓ Release readiness already stamped at ${status.stamped.slice(0, 8)}; gate skipped.`,
+    );
+    return;
   }
   console.log('Running the release gate (lint + build + unit tests + full Playwright + full E2E)...');
   try {
     run('npm run gate:release', { stdio: 'inherit', env: releaseEnv });
   } catch {
-    fail('Release gate failed. Fix it and retry.');
+    fail('Release gate failed. Fix it and re-run "npm run release:ready".');
   }
-  fs.writeFileSync(stampPath, `${headSha}\n`);
+  fs.writeFileSync(readinessStampPath(), `${git('rev-parse HEAD')}\n`);
+  console.log('✓ Release readiness passed and stamped for this HEAD.');
 }
 
 // --- Preflight -------------------------------------------------------------
@@ -195,11 +233,7 @@ if (dirty) {
   fail(`Working tree is not clean. Commit or stash changes before releasing:\n${dirty}`);
 }
 
-if (opts.gateOnly) {
-  runGate();
-  console.log('\n✓ Gate passed and stamped for this HEAD.');
-  process.exit(0);
-}
+if (!opts.dryRun && !opts.ready) requireReadinessStamp();
 
 if (!opts.dryRun) {
   try {
@@ -531,9 +565,12 @@ await checkListingIdentity(pkgBefore, products);
 checkGh();
 checkDocs();
 
-// --- Gate, bump, build -----------------------------------------------------
+// --- Readiness exit, bump, build -------------------------------------------
 
-runGate();
+if (opts.ready) {
+  runReadiness();
+  process.exit(0);
+}
 
 const packageBeforeText = fs.readFileSync(packageJsonPath, 'utf8');
 const lockBeforeText = fs.readFileSync(lockPath, 'utf8');

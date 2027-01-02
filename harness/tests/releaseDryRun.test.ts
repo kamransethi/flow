@@ -134,6 +134,15 @@ describe("release.mjs dry-run", () => {
     );
   });
 
+  it("refuses a fast release without a readiness stamp before preflight", () => {
+    setup(PKG, NOTES);
+    const r = release([]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("Release readiness is not stamped");
+    expect(r.stderr).toContain("npm run release:ready");
+    expect(r.stdout).not.toContain("✓ Registry tokens");
+  });
+
   it("previews an empty [Unreleased] instead of failing before notes are drafted", () => {
     setup(
       PKG,

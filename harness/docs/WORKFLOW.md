@@ -105,7 +105,7 @@ worktree bootstrapped with `npm ci --ignore-scripts` still gets the hooks.
 | Hook       | Runs                                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | pre-commit | ESLint on staged `.ts/.tsx`, `lint:css`, `lint:arch`, `lint:untracked-imports`, `lint:encoding` (staged) only. No Jest, no dead-code, no message-contract checks                                                                                                                                                                                       |
-| pre-push   | On `main`, `release`, `release/*`: `npm run gate:release` (`lint:all`, `build:debug`, Jest without coverage, full Playwright, full E2E), skipped when the last gated commit differs only by `CHANGELOG.md` / `package*.json`. `npm run release -- --gate-only` writes the same stamp, so one run serves both. On `develop` and other branches: nothing |
+| pre-push   | On `main`, `release`, `release/*`: `npm run gate:release` (`lint:all`, `build:debug`, Jest without coverage, full Playwright, full E2E), skipped when the last gated commit differs only by `CHANGELOG.md` / `package*.json`. `npm run release:ready` writes the same stamp, so one run serves both. On `develop` and other branches: nothing |
 
 A green hook is **not** a green gate: run `npm run precommit` yourself.
 
@@ -639,7 +639,10 @@ npm run release -- --dry-run
 The skill reconciles commits since the last tag (including changes that skipped
 the Flow development process) into `CHANGELOG.md` `[Unreleased]`, reviews docs
 delta, shows the computed version, notes, product IDs and publish targets, and
-waits for your confirmation before running `npm run release`.
+waits for your confirmation. It then runs the slow phase once —
+`npm run release:ready` (preflight, release build verification, full release
+gate, stamp) — and the fast `npm run release` afterwards picks up that stamp and
+cuts/publishes without running the full tests again.
 
 - Release only the new product (default package identity):
   `npm run release`
@@ -696,9 +699,13 @@ patch/minor/major distinction.
   (`vsce verify-pat`, `ovsx verify-pat`) before the long gate; tokens are
   loaded by the script from `CREDENTIALS.env` (or env overrides) and passed
   only via child env (`VSCE_PAT`, `OVSX_PAT`), never logged or on a command line.
-- Runs `npm run gate:release` (lint, build, Jest, full Playwright, full E2E) —
-  aborts on failure; skips it when the stamped commit differs only by
-  version/changelog files.
+- Release runs in two stages: `npm run release:ready` runs the cheap preflight,
+  `npm run build:release` (bundles, budgets, round-trip) and the full
+  `gate:release` (lint, build, Jest, full Playwright, full E2E), then stamps
+  the commit; `npm run release` refuses to run without a readiness stamp
+  covering HEAD (only version/changelog files may differ since the stamp), so
+  the release itself skips the full gate and goes straight to preflight, cut,
+  build, tag and publish.
 - Computes the next date version, bumps `package.json` + `package-lock.json`,
   cuts `## [Unreleased]` into a dated section and re-adds an empty one.
 - Builds the release bundles once (`npm run build:release`), then packages one
@@ -723,8 +730,10 @@ patch/minor/major distinction.
   calling `gh`/registries/PAT verification, and without requiring credentials;
   it writes/publishes nothing. It reads local tags only, so run
   `git fetch --tags` first (or note the real release re-fetches and recomputes
-  before proceeding) when remote tags may be newer. `--gate-only` runs and
-  stamps just the release gate.
+  before proceeding) when remote tags may be newer. `npm run release:ready`
+  (or `release -- --ready`) runs preflight, release build verification and the
+  full release gate, then stamps the commit; the fast `npm run release`
+  requires that stamp.
 
 Publishing the GitHub Release triggers `.github/workflows/release-docs.yml`
 (`release: published`), which downloads the published `.vsix`, copies it to

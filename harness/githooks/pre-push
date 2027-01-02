@@ -14,7 +14,7 @@ while read local_ref local_sha remote_ref remote_sha; do
       # Skip when the last commit that passed this gate differs from the one being
       # pushed only by the release commit's files (version bump + changelog cut):
       # a push would otherwise repeat a ~10 minute gate.
-      # The stamp is shared with `npm run release -- --gate-only`: one gate run serves both.
+      # The stamp is shared with `npm run release:ready`: one gate run serves both.
       stamp_file=$(git rev-parse --git-path flow-release-gate)
       if [ -f "$stamp_file" ] && [ "$local_sha" != "0000000000000000000000000000000000000000" ]; then
         changed=$(git diff --name-only "$(cat "$stamp_file")" "$local_sha" 2>/dev/null || echo "?")

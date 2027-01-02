@@ -9,13 +9,13 @@ const { parseProductId } = require("./releaseCredentials.js");
 function parseReleaseArgs(args) {
   const opts = {
     dryRun: false,
-    gateOnly: false,
+    ready: false,
     productIds: [],
   };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === "--dry-run") opts.dryRun = true;
-    else if (arg === "--gate-only") opts.gateOnly = true;
+    else if (arg === "--ready" || arg === "--gate-only") opts.ready = true;
     else if (arg === "--product-id") {
       const value = args[++i];
       if (!value || value.startsWith("--")) {
@@ -65,6 +65,17 @@ function vsixRelativePath(version, product, primary) {
   return `releases/v${version}/${filename}`;
 }
 
+const RELEASE_NOTE_FILES = new Set([
+  "CHANGELOG.md",
+  "package.json",
+  "package-lock.json",
+]);
+
+/** Files changed since the readiness stamp that still require a fresh gate. */
+function uncoveredReadinessFiles(changedFiles) {
+  return changedFiles.filter((file) => !RELEASE_NOTE_FILES.has(file));
+}
+
 /** package.json text for packaging a product ID without re-running prepublish. */
 function temporaryPackageText(packageJsonText, product) {
   const pkg = JSON.parse(packageJsonText);
@@ -80,5 +91,6 @@ module.exports = {
   selectProducts,
   isPrimaryProduct,
   vsixRelativePath,
+  uncoveredReadinessFiles,
   temporaryPackageText,
 };
